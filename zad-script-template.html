@@ -31,11 +31,20 @@ body.show-exp #doc .xb{display:none}
 #bar .dot{width:28px;height:28px;padding:0;border-radius:50%}
 #bar .row{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center;width:100%}
 #bar input[type=color]{width:32px;height:30px;padding:0;border:0;background:none}
-@media print{#top,#bar,#doc .xb{display:none!important}html,body{background:#fff}#doc{padding:0;font-size:13pt}}
+#doc h2{scroll-margin-top:110px}
+#toc{position:fixed;top:90px;right:8px;z-index:30;width:min(340px,calc(100vw - 16px));max-height:70vh;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:#0f2e27;border:1px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#toc button{min-height:38px;text-align:right;border:0;border-radius:7px;background:#1d5245;color:#fff;font-weight:700;padding:6px 10px;cursor:pointer}
+body.playing #top,body.playing #toc{display:none}
+#stopFab{position:fixed;left:10px;bottom:12px;z-index:30;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:#0f2e27;color:#fff;font-weight:800;opacity:.75}
+#doc .lowc{color:var(--fg)!important}
+#doc .cue{display:inline-block;font-size:.65em;font-weight:800;border-radius:999px;padding:0 10px;margin:0 6px;background:#F1D8A0;color:#123F35;user-select:none;-webkit-user-select:none}
+#doc[contenteditable=true] .cue{cursor:pointer;outline:1px dashed #b45309}
+@media print{#toc,#stopFab{display:none!important}#top,#bar,#doc .xb{display:none!important}html,body{background:#fff}#doc{padding:0;font-size:13pt}}
 </style>
 </head>
 <body>
 <div id="top">
+  <button id="bToc">☰ العناوين</button>
   <button id="bEdit">✏️ تعديل</button>
   <button id="bExp">📚 التوسع</button>
   <button id="bPlay">▶ تمرير</button>
@@ -46,6 +55,7 @@ body.show-exp #doc .xb{display:none}
   <label>الخلفية <input type="color" id="gBg"></label>
   <label>الخط <input type="color" id="gFg"></label>
   <button id="bUndo">↶ تراجع</button>
+  <button id="bReset" hidden>↺ استرجاع الصفحة الأصلية</button>
   <button id="bSave">💾 حفظ نسخة</button>
   <button id="bPrint">طباعة</button>
   <button id="bFs">ملء الشاشة</button>
@@ -511,6 +521,9 @@ body.show-exp #doc .xb{display:none}
 ننتقل الآن إلى المجموعة الأخيرة من التدريبات: أسئلة صح أم خطأ مع التصويب.</div><h2>المناقشة والتدريبات · صح أم خطأ</h2><div class="p">المجموعة الأخيرة من التدريبات: ضع علامة صح أو خطأ مع تصويب الخطأ.</div><div class="p">العبارة الأولى من امتحان القليوبية: مقدار الدِّيَة مائة من الإبل. هل هذا صحيح أم خطأ؟</div><div class="p">العبارة صحيحة؛ فمقدار الدِّيَة الكامل مائة من الإبل أو بدلها عند فقدها. ننتقل للعبارة الثانية.</div><div class="p">العبارة الثانية من امتحان القاهرة: الدِّيَة جائزة لأولياء المقتول؛ عوضًا عن فقدهم للمجني عليه. هل هذا صحيح أم خطأ؟</div><div class="p">العبارة خطأ، والصواب: الدِّيَة واجبة لأولياء المقتول عوضًا عن فقدهم للمجني عليه على الراجح، وليست مجرد جائزة. ننتقل للعبارة الثالثة.</div><div class="p">العبارة الثالثة من امتحان بني سويف: في قطع اليدين من الكوعين نصف الدِّيَة. هل هذا صحيح أم خطأ؟</div><div class="p">العبارة خطأ، والصواب: في قطعهما الدِّيَة كاملة، وإنما يجب نصف الدِّيَة في كل يد منهما. ننتقل للعبارة الرابعة.</div><div class="p">العبارة الرابعة من امتحان القاهرة: في قلع العينين يجب في كل منهما دِيَة كاملة. هل هذا صحيح أم خطأ؟</div><div class="p">العبارة خطأ، والصواب: يجب في كل منهما نصف دِيَة، وفي قلعهما معًا الدِّيَة كاملة. ننتقل للعبارة الخامسة.</div><div class="p">العبارة الخامسة من امتحانات البحيرة: في قطع اللسان الناطق سليم الذوق نصف دِيَة. هل هذا صحيح أم خطأ؟</div><div class="p">العبارة خطأ، والصواب: تكمل فيه الدِّيَة كاملة. ننتقل للعبارة السادسة.</div><div class="p">العبارة السادسة من امتحان البحيرة: في ذهاب البصر من العين ففيه الدِّيَة كاملة. هل هذا صحيح أم خطأ؟</div><div class="p">العبارة خطأ، والصواب: يجب في ذهابه من إحدى العينين نصف الدِّيَة، وفي ذهابه من العينين الدِّيَة كاملة. ننتقل للعبارة السابعة والأخيرة.</div><div class="p">العبارة السابعة من امتحان دمياط: يجب في السِّن الأصلية التامة نصف عشر دِيَة صاحبها. هل هذا صحيح أم خطأ؟</div><div class="p">العبارة صحيحة تمامًا، وتوافق ما قررناه في كتاب المعهد. وبذلك نكون قد انتهينا من التدريبات، وننتقل إلى ختام الدرس.</div><h2>ختام الدرس</h2><div class="p">إلى هنا نصل إلى ختام درسنا اليوم «فصل في أحكام الدِّيَة».
 أسأل الله تعالى أن ينفعنا بما علّمنا، وأن يعلّمنا ما ينفعنا، وأن يزيدنا علمًا. ﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾. سبحانك اللهم وبحمدك، أشهد أن لا إله إلا أنت، أستغفرك وأتوب إليك.
 إن أعجبكم الدرس لا تنسوا الاشتراك في قناة «زاد الطالب الأزهري» وتفعيل الجرس لتصلكم الدروس الجديدة. تقبّل الله منا ومنكم، والسلام عليكم ورحمة الله وبركاته.</div></div>
+<div id="toc" hidden></div>
+<button id="stopFab" hidden>⏸ إيقاف</button>
+<template id="orig"></template>
 <div id="bar" role="toolbar" aria-label="تنسيق النص المحدد" hidden>
   <div class="row" id="colors"></div>
   <div class="row">
@@ -519,6 +532,9 @@ body.show-exp #doc .xb{display:none}
   </div>
   <div class="row">
     <button id="sMark">🖍 تظليل</button><button id="sClear">إزالة التنسيق</button><button id="sClose">✕</button>
+  </div>
+  <div class="row">
+    <button id="sPause">+ وقفة</button><button id="sFocus">+ ركّز هنا</button><button id="sOrig">↺ أصل الفقرة</button>
   </div>
 </div>
 <script id="cfg" type="application/json">{"id": "62556f1e8f", "s": {}}</script>
@@ -529,7 +545,11 @@ const FONTS=['Tajawal','Cairo','IBM Plex Sans Arabic','Noto Sans Arabic','Noto N
 const cfg=JSON.parse($('cfg').textContent);
 const KEY='script-one-page:'+cfg.id;
 let S=Object.assign({bg:'#FFFDF7',fg:'#000000',size:22,font:'Tajawal',bold:true,speed:42},cfg.s);
+const BLOCKS='h2,.p,.exp',orig=$('orig');
+const tag=root=>root.querySelectorAll(BLOCKS).forEach((el,i)=>{if(!el.dataset.id)el.dataset.id=i;});
+if(!orig.innerHTML.trim()){tag(doc);orig.innerHTML=doc.innerHTML;}
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v){doc.innerHTML=v.html;Object.assign(S,v.s);}}catch(e){}
+tag(doc);
 let timer;
 function save(){
   clearTimeout(timer);
@@ -538,6 +558,23 @@ function save(){
 function flush(){try{localStorage.setItem(KEY,JSON.stringify({html:doc.innerHTML,s:S}));}catch(e){}}
 addEventListener('pagehide',flush);
 
+/* keep coloured text readable on the current background */
+function lum(c){
+  let v;if(c[0]==='#')v=[1,3,5].map(i=>parseInt(c.substr(i,2),16));else v=c.match(/\d+/g).slice(0,3).map(Number);
+  const [r,g,b]=v.map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});
+  return .2126*r+.7152*g+.0722*b;
+}
+function contrast(){
+  const bg=lum(S.bg);
+  doc.querySelectorAll('[style*="color"],font[color]').forEach(el=>{
+    el.classList.remove('lowc');
+    if(el.closest('[style*="background-color"]')||el.querySelector('[style*="background-color"]'))return;
+    const own=el.style.color||el.getAttribute('color');if(!own)return;
+    const a=lum(getComputedStyle(el).color),ratio=(Math.max(a,bg)+.05)/(Math.min(a,bg)+.05);
+    if(ratio<2.2)el.classList.add('lowc');
+  });
+}
+
 /* page appearance */
 function look(){
   const r=document.documentElement.style;
@@ -545,13 +582,18 @@ function look(){
   r.setProperty('--font',"'"+S.font+"',Tahoma,sans-serif");r.setProperty('--weight',S.bold?800:500);
   $('gBg').value=S.bg.toLowerCase();$('gFg').value=S.fg.toLowerCase();$('gFont').value=S.font;
   $('speed').value=S.speed;$('bBold').classList.toggle('on',S.bold);
+  contrast();
 }
 const opts=FONTS.map(f=>'<option value="'+f+'">'+f+'</option>').join('');
 $('gFont').innerHTML=opts;
 $('sFont').innerHTML='<option value="">خط الجملة…</option>'+opts;
 const set=p=>{Object.assign(S,p);look();save();};
 $('gFont').onchange=e=>set({font:e.target.value});
-$('gBg').oninput=e=>set({bg:e.target.value});
+$('gBg').oninput=e=>{
+  const bg=e.target.value,dark=lum(bg)<.18,p={bg};
+  if(dark===(lum(S.fg)<.18))p.fg=dark?'#F4F1E8':'#000000';
+  set(p);
+};
 $('gFg').oninput=e=>set({fg:e.target.value});
 $('bSm').onclick=()=>set({size:Math.max(14,S.size-2)});
 $('bBig').onclick=()=>set({size:Math.min(64,S.size+2)});
@@ -561,17 +603,23 @@ $('speed').oninput=e=>set({speed:+e.target.value});
 /* undo */
 const stack=[];
 function snap(){const h=doc.innerHTML;if(stack[stack.length-1]!==h){stack.push(h);if(stack.length>40)stack.shift();}}
-$('bUndo').onclick=()=>{let h=stack.pop();while(h!==undefined&&h===doc.innerHTML)h=stack.pop();if(h!==undefined){doc.innerHTML=h;bar.hidden=true;save();}};
+$('bUndo').onclick=()=>{let h=stack.pop();while(h!==undefined&&h===doc.innerHTML)h=stack.pop();if(h!==undefined){doc.innerHTML=h;bar.hidden=true;contrast();save();}};
 
 /* editing */
 let editing=false;
 function setEdit(on){
   editing=on;doc.contentEditable=on?'true':'false';
-  $('bEdit').classList.toggle('on',on);$('bEdit').textContent=on?'✔ إنهاء التعديل':'✏️ تعديل';
+  $('bEdit').classList.toggle('on',on);$('bReset').hidden=!on;$('bEdit').textContent=on?'✔ إنهاء التعديل':'✏️ تعديل';
   if(on)stop();else bar.hidden=true;
 }
 $('bEdit').onclick=()=>setEdit(!editing);
-doc.addEventListener('beforeinput',e=>{if(e.inputType!=='historyUndo'&&e.inputType!=='insertText')snap();});
+let lastType=0;
+doc.addEventListener('beforeinput',e=>{
+  if(e.inputType.startsWith('history'))return;
+  const now=Date.now();
+  if(e.inputType!=='insertText'||e.data===' '||now-lastType>800)snap();
+  lastType=now;
+});
 doc.addEventListener('input',save);
 doc.addEventListener('focus',snap);
 doc.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));});
@@ -610,7 +658,7 @@ function apply(fn){
   doc.contentEditable=was==='true'?'true':'false';
   s.removeAllRanges();s.addRange(range);
   document.activeElement.blur&&!editing&&document.activeElement.blur();
-  save();place();
+  contrast();save();place();
   setTimeout(()=>busy=false,60);
 }
 const cmd=(c,v)=>apply(()=>document.execCommand(c,false,v));
@@ -645,6 +693,42 @@ function pickedColor(){let n=range.startContainer;n=n.nodeType===3?n.parentEleme
 $('sClear').onclick=()=>cmd('removeFormat');
 $('sClose').onclick=()=>{getSelection().removeAllRanges();bar.hidden=true;};
 
+/* delivery cues */
+function addCue(text){
+  if(!range)return;snap();
+  const c=document.createElement('span');c.className='cue';c.contentEditable='false';c.textContent=text;
+  const r=range.cloneRange();r.collapse(true);r.insertNode(c);
+  getSelection().removeAllRanges();bar.hidden=true;save();
+}
+$('sPause').onclick=()=>addCue('⏸ وقفة');
+$('sFocus').onclick=()=>addCue('⭐ ركّز هنا');
+doc.addEventListener('click',e=>{const c=e.target.closest('.cue');if(c&&editing&&confirm('حذف هذه العلامة؟')){snap();c.remove();save();}});
+
+/* restore original text */
+$('sOrig').onclick=()=>{
+  let n=range&&range.startContainer;if(!n)return;
+  n=(n.nodeType===3?n.parentElement:n).closest(BLOCKS);
+  const o=n&&orig.content.querySelector('[data-id="'+n.dataset.id+'"]');
+  if(!o)return;snap();
+  doc.querySelectorAll('[data-id="'+n.dataset.id+'"]').forEach(x=>{if(x!==n)x.remove();});
+  n.replaceWith(o.cloneNode(true));getSelection().removeAllRanges();bar.hidden=true;save();
+};
+$('bReset').onclick=()=>{
+  if(!confirm('سيعود النص كله إلى أصله، وتُمسح تعديلاتك وألوانك. هل تريد المتابعة؟'))return;
+  snap();doc.innerHTML=orig.innerHTML;bar.hidden=true;save();
+};
+
+/* headings list, built from the page as it is now */
+$('bToc').onclick=()=>{
+  const t=$('toc');if(!t.hidden){t.hidden=true;return;}
+  t.replaceChildren();
+  const add=(text,go)=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>{t.hidden=true;go();};t.appendChild(b);};
+  add('⬆ أول الصفحة',()=>scrollTo(0,0));
+  doc.querySelectorAll('h2').forEach(h=>{if(h.textContent.trim())add(h.textContent,()=>h.scrollIntoView({block:'start'}));});
+  t.style.top=$('top').offsetHeight+4+'px';t.hidden=false;
+};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#toc,#bToc'))$('toc').hidden=true;});
+
 /* auto scroll */
 let raf=0,last=0,acc=0;
 function step(t){
@@ -655,10 +739,11 @@ function step(t){
   raf=requestAnimationFrame(step);
 }
 let lock=null;
-async function start(){last=0;acc=0;raf=requestAnimationFrame(step);$('bPlay').textContent='⏸ إيقاف';$('bPlay').classList.add('on');try{lock=await navigator.wakeLock.request('screen');}catch(e){}}
-function stop(){if(!raf)return;cancelAnimationFrame(raf);raf=0;$('bPlay').textContent='▶ تمرير';$('bPlay').classList.remove('on');if(lock){lock.release();lock=null;}}
+async function start(){document.body.classList.add('playing');$('stopFab').hidden=false;bar.hidden=true;$('toc').hidden=true;last=0;acc=0;raf=requestAnimationFrame(step);$('bPlay').textContent='⏸ إيقاف';$('bPlay').classList.add('on');try{lock=await navigator.wakeLock.request('screen');}catch(e){}}
+function stop(){if(!raf)return;document.body.classList.remove('playing');$('stopFab').hidden=true;cancelAnimationFrame(raf);raf=0;$('bPlay').textContent='▶ تمرير';$('bPlay').classList.remove('on');if(lock){lock.release();lock=null;}}
 $('bPlay').onclick=()=>raf?stop():start();
-doc.addEventListener('touchstart',stop,{passive:true});
+doc.addEventListener('pointerdown',stop);
+$('stopFab').onclick=stop;
 
 /* save a copy with all changes, print, fullscreen */
 $('bSave').onclick=()=>{
@@ -666,6 +751,8 @@ $('bSave').onclick=()=>{
   c.querySelector('#doc').removeAttribute('contenteditable');
   for(const id of ['gFont','sFont','colors'])c.querySelector('#'+id).innerHTML='';
   c.querySelector('#bar').hidden=true;
+  c.querySelector('#toc').replaceChildren();c.querySelector('#toc').hidden=true;
+  c.querySelector('#stopFab').hidden=true;c.querySelector('#bReset').hidden=true;
   c.querySelector('body').className='';
   c.querySelectorAll('#top .on').forEach(b=>b.id!=='bBold'&&b.classList.remove('on'));
   c.querySelector('#bEdit').textContent='✏️ تعديل';
