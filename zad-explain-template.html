@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123F35">
+<title>شرح الدرس — قالب زاد الطالب الأزهري</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@600;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#123F35; --brand-2:#1d584a; --gold:#B89555; --gold-soft:#F6EEDC;
+  --page-bg:#F4F1E8; --card-bg:#FFFDF8; --fg:#111827; --muted:#475569;
+  --border:rgba(18,63,53,.16); --shadow:0 4px 18px rgba(18,63,53,.07);
+  --term:#B91C1C;
+  --quran-bg:#ECFDF5; --quran-bd:#15803D; --quran-ink:#14532D;
+  --hadith-bg:#EFF6FF; --hadith-bd:#1D4ED8; --hadith-ink:#1E3A8A;
+  --example-bg:#FBF8EE; --example-bd:#B89555; --example-ink:#5C4314;
+  --alert-bg:#FEF2F2; --alert-bd:#DC2626; --alert-ink:#7F1D1D;
+  --shamela-bg:#F8F6F0; --shamela-bd:#8C6D32;
+  --size:19px; --lh:1.9;
+  --font-body:'Tajawal',Tahoma,sans-serif;
+  --font-head:'Noto Kufi Arabic','Tajawal',sans-serif;
+  --font-classic:'Amiri',serif;
+}
+body.dark{
+  --page-bg:#07151E; --card-bg:#0D2230; --fg:#F1EFE8; --muted:#9BB8C9;
+  --border:rgba(184,149,85,.24); --shadow:0 6px 24px rgba(0,0,0,.38);
+  --term:#F87171;
+  --quran-bg:rgba(21,128,61,.16); --quran-bd:#4ADE80; --quran-ink:#DCFCE7;
+  --hadith-bg:rgba(37,99,235,.16); --hadith-bd:#60A5FA; --hadith-ink:#DBEAFE;
+  --example-bg:rgba(184,149,85,.14); --example-bd:#D4A359; --example-ink:#F6EEDC;
+  --alert-bg:rgba(220,38,38,.16); --alert-bd:#F87171; --alert-ink:#FEE2E2;
+  --shamela-bg:rgba(255,255,255,.04); --shamela-bd:#D4A359;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page-bg);color:var(--fg);font-family:var(--font-body);scroll-behavior:smooth}
+[hidden]{display:none!important}
+button{font-family:inherit;cursor:pointer}
+
+/* Top Sticky Bar */
+#topBar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;background:var(--brand);color:#fff;border-bottom:2px solid var(--gold);
+  box-shadow:0 2px 12px rgba(0,0,0,.18);flex-wrap:wrap;
+}
+.nav-right{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 220px}
+.nav-titles{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+#navTitle{font:800 15px/1.3 var(--font-head);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#navBadge{font:800 11.5px/1.2 var(--font-body);background:#F1D8A0;color:#123F35;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.nav-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tbtn{
+  display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;
+  border:1px solid rgba(255,255,255,.28);border-radius:8px;background:rgba(255,255,255,.11);
+  color:#fff;font:700 12.5px/1 var(--font-body);transition:background .15s,border-color .15s;
+}
+.tbtn:hover{background:rgba(255,255,255,.2)}
+.tbtn.act{background:#F1D8A0;color:#123F35;border-color:#F1D8A0}
+
+/* TOC Drawer */
+#toc{
+  position:fixed;top:56px;right:10px;z-index:30;width:min(340px,calc(100vw - 20px));
+  max-height:74vh;overflow:auto;display:flex;flex-direction:column;gap:5px;padding:10px;
+  background:#0f2e27;border:1.5px solid var(--gold);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.4);
+}
+#toc button{
+  text-align:right;border:0;border-radius:8px;background:#1d5245;color:#fff;
+  font:700 13.5px/1.4 var(--font-body);padding:8px 11px;
+}
+#toc button:hover{background:#286d5c}
+
+/* Main Container */
+#content{
+  max-width:960px;margin:0 auto;padding:20px 16px 80px;
+  font-size:var(--size);line-height:var(--lh);
+}
+body.wide #content{max-width:1280px}
+
+/* Cards */
+.lesson-hero,.matn-card,.issue-card,.qa-card{
+  background:var(--card-bg);border:1px solid var(--border);border-radius:14px;
+  padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow);
+}
+.lesson-hero{border-top:5px solid var(--brand);position:relative}
+.hero-meta{margin-bottom:8px}
+.badge{display:inline-block;background:var(--gold-soft);color:#123F35;border:1px solid var(--gold);font:800 .72em/1.3 var(--font-body);padding:3px 12px;border-radius:999px}
+body.dark .badge{background:rgba(212,163,89,.2);color:#F1D8A0}
+.lesson-hero h1{margin:6px 0 10px;font:800 1.45em/1.45 var(--font-head);color:var(--brand)}
+body.dark .lesson-hero h1{color:#F1D8A0}
+.hero-desc{margin:0 0 12px;color:var(--muted)}
+.sources-bar{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:10px;
+  border-top:1px dashed var(--border);font-size:.82em;color:var(--muted);
+}
+.sources-bar span{
+  background:var(--shamela-bg);border:1px solid var(--border);padding:2px 10px;border-radius:999px;color:var(--fg);font-weight:700;
+}
+
+/* Matn Card */
+.matn-card{border-inline-start:5px solid var(--gold);background:var(--example-bg)}
+.matn-card h2{margin:0 0 10px;font:800 1.05em/1.4 var(--font-head);color:var(--example-ink);scroll-margin-top:76px}
+.matn-text{font-family:var(--font-classic);font-size:1.18em;line-height:2;color:var(--fg)}
+
+/* Issue Card */
+.issue-card h2,.qa-card h2{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--gold);
+  font:800 1.15em/1.45 var(--font-head);color:var(--brand);scroll-margin-top:76px;
+}
+body.dark .issue-card h2,body.dark .qa-card h2{color:#F1D8A0}
+.sec-num{
+  display:inline-block;background:var(--brand);color:#F1D8A0;font:800 .72em/1.2 var(--font-body);
+  padding:4px 11px;border-radius:8px;border:1px solid var(--gold);
+}
+.issue-card p{margin:0 0 12px}
+.clean-list{margin:0 0 14px;padding-inline-start:22px}
+.clean-list li{margin-bottom:8px}
+.term{color:var(--term);font-weight:800}
+
+/* Semantic Callout Boxes */
+.box{border-radius:10px;padding:12px 16px;margin:14px 0;border-inline-start:4px solid}
+.box-title{font:800 .84em/1.3 var(--font-head);margin-bottom:6px;opacity:.92}
+.box p{margin:0}
+.box-quran{background:var(--quran-bg);border-color:var(--quran-bd);color:var(--quran-ink)}
+.quran-text{font-family:var(--font-classic);font-size:1.22em;line-height:2;font-weight:700}
+.box-hadith{background:var(--hadith-bg);border-color:var(--hadith-bd);color:var(--hadith-ink)}
+.hadith-text{font-family:var(--font-classic);font-size:1.15em;line-height:1.95;font-weight:700}
+.ref{font-family:var(--font-body);font-size:.72em;font-weight:700;opacity:.85;margin-inline-start:6px}
+.box-example{background:var(--example-bg);border-color:var(--example-bd);color:var(--example-ink)}
+.box-alert{background:var(--alert-bg);border-color:var(--alert-bd);color:var(--alert-ink)}
+
+/* Collapsible Shamela Reference */
+details.shamela-box{
+  margin:14px 0;border:1.5px solid var(--shamela-bd);border-radius:10px;
+  background:var(--shamela-bg);overflow:hidden;
+}
+details.shamela-box summary{
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 14px;cursor:pointer;font:800 .86em/1.4 var(--font-body);color:var(--brand);
+  user-select:none;
+}
+body.dark details.shamela-box summary{color:#F1D8A0}
+details.shamela-box summary::-webkit-details-marker{display:none}
+details.shamela-box summary::after{content:'▾ عرض النص';font-size:.82em;opacity:.8}
+details.shamela-box[open] summary::after{content:'▴ إخفاء النص'}
+details.shamela-box[open] summary{border-bottom:1px dashed var(--border)}
+.sh-label{flex:1 1 auto}
+.sh-cite{
+  background:var(--brand);color:#F1D8A0;font:700 .82em/1.2 var(--font-body);
+  padding:2px 9px;border-radius:999px;
+}
+.shamela-body{padding:12px 16px}
+.shamela-text{
+  margin:0 0 10px;padding:0;font-family:var(--font-classic);font-size:1.12em;line-height:2;color:var(--fg);
+}
+.shamela-foot{font-size:.78em;color:var(--muted);font-weight:700}
+
+/* Q&A Section */
+details.qa-item{
+  border:1px solid var(--border);border-radius:10px;margin-bottom:10px;
+  background:var(--shamela-bg);overflow:hidden;
+}
+details.qa-item summary{
+  list-style:none;padding:11px 14px;cursor:pointer;font-weight:800;display:flex;align-items:center;gap:8px;
+}
+details.qa-item summary::-webkit-details-marker{display:none}
+.q-tag{background:var(--gold);color:#123F35;font:800 .78em/1.2 var(--font-body);padding:2px 8px;border-radius:6px;flex:none}
+.qa-ans{padding:10px 16px 14px;border-top:1px dashed var(--border);color:var(--fg)}
+
+@media print{
+  #topBar,#toc{display:none!important}
+  body,body.dark{background:#fff!important;color:#000!important}
+  #content{max-width:none;padding:0;font-size:13pt}
+  .lesson-hero,.matn-card,.issue-card,.qa-card{box-shadow:none;break-inside:avoid;border-color:#bbb}
+  details.shamela-box summary::after{display:none}
+}
+</style>
+</head>
+<body>
+<header id="topBar">
+  <div class="nav-right">
+    <button type="button" class="tbtn" id="bToc" title="فهرس المسائل">☰ الفهرس</button>
+    <div class="nav-titles">
+      <span id="navBadge">زاد الطالب الأزهري</span>
+      <span id="navTitle">قالب الشرح العلمي</span>
+    </div>
+  </div>
+  <div class="nav-tools">
+    <button type="button" class="tbtn" id="bAllShamela">📚 فتح كل الشاملة</button>
+    <button type="button" class="tbtn" id="bSm" title="تصغير الخط">أ−</button>
+    <button type="button" class="tbtn" id="bBig" title="تكبير الخط">أ+</button>
+    <button type="button" class="tbtn" id="bWide" title="توسيع العرض">⤢ العرض</button>
+    <button type="button" class="tbtn" id="bTheme" title="الوضع الليلي/النهاري">🌙 داكن</button>
+    <button type="button" class="tbtn" id="bPrint" title="طباعة أو حفظ PDF">🖨 طباعة</button>
+  </div>
+</header>
+<nav id="toc" hidden></nav>
+
+<main id="content">
+<!-- LESSON_CONTENT_START -->
+<section class="lesson-hero">
+  <div class="hero-meta"><span class="badge">الشرح العلمي الموثّق</span></div>
+  <h1>قالب شرح دروس زاد الطالب الأزهري</h1>
+  <p class="hero-desc">هذه الصفحة مخصصة لعرض الشرح العلمي المحرَّر والموثَّق من المكتبة الشاملة، وتُحدَّث تلقائياً مع كل درس جديد.</p>
+  <div class="sources-bar"><strong>مصادر الشرح من المكتبة الشاملة:</strong> <span>جاهز لتعبئة الدرس الأول</span></div>
+</section>
+<!-- LESSON_CONTENT_END -->
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const PREF_KEY='zad-explain-prefs';
+let P={size:19,dark:false,wide:false};
+try{Object.assign(P,JSON.parse(localStorage.getItem(PREF_KEY)||'{}'));}catch(e){}
+function applyPrefs(){
+  document.documentElement.style.setProperty('--size',P.size+'px');
+  document.body.classList.toggle('dark',!!P.dark);
+  document.body.classList.toggle('wide',!!P.wide);
+  $('bTheme').textContent=P.dark?'☀️ فاتح':'🌙 داكن';
+  $('bWide').classList.toggle('act',!!P.wide);
+  try{localStorage.setItem(PREF_KEY,JSON.stringify(P));}catch(e){}
+}
+$('bSm').onclick=()=>{P.size=Math.max(14,P.size-2);applyPrefs();};
+$('bBig').onclick=()=>{P.size=Math.min(34,P.size+2);applyPrefs();};
+$('bTheme').onclick=()=>{P.dark=!P.dark;applyPrefs();};
+$('bWide').onclick=()=>{P.wide=!P.wide;applyPrefs();};
+$('bPrint').onclick=()=>window.print();
+
+let allOpen=false;
+$('bAllShamela').onclick=()=>{
+  allOpen=!allOpen;
+  document.querySelectorAll('details.shamela-box').forEach(d=>d.open=allOpen);
+  $('bAllShamela').classList.toggle('act',allOpen);
+  $('bAllShamela').textContent=allOpen?'📚 طيّ كل الشاملة':'📚 فتح كل الشاملة';
+};
+
+$('bToc').onclick=()=>{
+  const t=$('toc');
+  if(!t.hidden){t.hidden=true;return;}
+  t.replaceChildren();
+  const add=(txt,fn)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=()=>{t.hidden=true;fn();};t.appendChild(b);};
+  add('⬆ أعلى الدرس',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  document.querySelectorAll('#content h2').forEach(h=>{
+    if(h.textContent.trim())add(h.textContent.trim(),()=>h.scrollIntoView({behavior:'smooth',block:'start'}));
+  });
+  t.hidden=false;
+};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#toc,#bToc'))$('toc').hidden=true;});
+applyPrefs();
+</script>
+</body>
+</html>
