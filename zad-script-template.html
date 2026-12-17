@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#123F35">
-<title>سكربت الدرس — أحكام البغاة</title>
+<title>سكربت الدرس — أحكام قاطع الطريق</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@500;800&family=Tajawal:wght@500;700;800&family=Cairo:wght@500;800&family=Changa:wght@500;800&family=IBM+Plex+Sans+Arabic:wght@500;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@500;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FFFDF7;--fg:#000000;--size:22px;--lh:1.9;--weight:800;--font:'Tajawal',Tahoma,sans-serif;--brand:#123F35;--gold:#B89555}
@@ -13,19 +13,6 @@ html,body{margin:0;background:var(--bg);color:var(--fg)}
 body{font-family:'Tajawal',Tahoma,sans-serif}
 [hidden]{display:none!important}
 button,select,input{font-family:inherit}
-#top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;background:var(--brand);color:#fff}
-#top .sp{flex:1}
-#top button{height:36px;min-width:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
-#top button:hover{background:rgba(255,255,255,.12)}
-#top button.on{background:#F1D8A0;color:#123F35}
-#bMenu{font-size:19px!important}
-#menu{position:fixed;left:8px;top:54px;z-index:30;width:min(300px,calc(100vw - 16px));max-height:calc(100vh - 70px);overflow:auto;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:16px;background:#fff;color:#14231f;border:1px solid #d9d4c5;box-shadow:0 12px 34px rgba(0,0,0,.25);font-size:14px;font-weight:700}
-#menu label,#menu .m{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#menu hr{width:100%;border:0;border-top:1px solid #e6e1d2;margin:0}
-#menu button,#menu select{min-height:34px;padding:0 14px;border:1px solid #d9d4c5;border-radius:10px;background:#f7f4ea;color:#14231f;font-weight:700;cursor:pointer}
-#menu button.on{background:#123F35;border-color:#123F35;color:#fff}
-#menu input[type=range]{width:150px;accent-color:#123F35}
-#menu input[type=color]{width:44px;height:30px;padding:0;border:0;background:none}
 #bar button,#bar select{height:32px;border:1px solid rgba(255,255,255,.3);border-radius:7px;background:#1d5245;color:#fff;font-size:13px;font-weight:700;padding:0 9px;cursor:pointer}
 #bar button.on{background:#F1D8A0;color:#123F35}
 #doc{max-width:920px;margin:0 auto;padding:16px 18px 60vh;font-family:var(--font);font-size:var(--size);line-height:var(--lh);font-weight:var(--weight);white-space:pre-wrap;overflow-wrap:anywhere;outline:0}
@@ -44,39 +31,242 @@ body.show-exp #doc .xb{display:none}
 #doc h2{scroll-margin-top:110px}
 #toc{position:fixed;top:90px;right:8px;z-index:30;width:min(340px,calc(100vw - 16px));max-height:70vh;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:#0f2e27;border:1px solid var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.4)}
 #toc button{min-height:38px;text-align:right;border:0;border-radius:7px;background:#1d5245;color:#fff;font-weight:700;padding:6px 10px;cursor:pointer}
-body.playing #top,body.playing #toc,body.playing #menu{display:none}
+body.playing #topBar,body.playing #toc,body.playing .sp-popover{display:none}
 #stopFab{position:fixed;left:10px;bottom:12px;z-index:30;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:#0f2e27;color:#fff;font-weight:800;opacity:.75}
 #doc .lowc{color:var(--fg)!important}
 #doc .cue{display:inline-block;font-size:.65em;font-weight:800;border-radius:999px;padding:0 10px;margin:0 6px;background:#F1D8A0;color:#123F35;user-select:none;-webkit-user-select:none}
 #doc[contenteditable=true] .cue{cursor:pointer;outline:1px dashed #b45309}
-@media print{#menu,#toc,#stopFab{display:none!important}#top,#bar,#doc .xb{display:none!important}html,body{background:#fff}#doc{padding:0;font-size:13pt}}
+@media print{#toc,#stopFab{display:none!important}#top,#bar,#doc .xb{display:none!important}html,body{background:#fff}#doc{padding:0;font-size:13pt}}
+:root{
+  --brand:#123F35; --brand-2:#246252; --gold:#B89555; --gold-soft:#F6EEDC;
+  --page-bg:#F3F0E7;
+  --sp-bg:#FFFDF7; --sp-fg:#000000; --sp-weight:800;
+  --sp-font-family:'Tajawal','Cairo','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --sp-font-size:20px; --sp-line-height:1.8;
+  --sp-surface:rgba(18,63,53,.05); --sp-border:rgba(18,63,53,.18);
+  --sp-muted:#475569; --sp-btn-bg:rgba(18,63,53,.07); --sp-btn-hover:rgba(18,63,53,.15);
+  --sp-btn-ink:#123F35; --sp-act-bg:#123F35; --sp-act-border:#123F35; --sp-act-ink:#ffffff;
+  --sp-pop-bg:#ffffff; --sp-pop-border:#cbd5e1; --sp-pop-ink:#0f172a;
+  --sp-editor-bg:rgba(18,63,53,.05);
+  --font-heading:'Noto Kufi Arabic','Tajawal','Segoe UI',Tahoma,sans-serif;
+  --font-body:'Tajawal','Segoe UI',Tahoma,sans-serif;
+  --sidebar-w:min(300px, 82vw);
+  --safe-t:env(safe-area-inset-top, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-l:env(safe-area-inset-left, 0px);
+  --safe-r:env(safe-area-inset-right, 0px);
+}
+body.script-dark{
+  --page-bg:#06141e;
+  --sp-surface:rgba(255,255,255,.05); --sp-border:rgba(148,189,210,.24);
+  --sp-muted:#9dc2d6; --sp-btn-bg:rgba(255,255,255,.08); --sp-btn-hover:rgba(121,220,242,.20);
+  --sp-btn-ink:#e0f4ff; --sp-act-bg:#194b61; --sp-act-border:#67b8d6; --sp-act-ink:#ffffff;
+  --sp-pop-bg:#0b2435; --sp-pop-border:#547c93; --sp-pop-ink:#f4f1e8;
+  --sp-editor-bg:rgba(0,0,0,.28);
+}
+/* Top Header — Unified Single-Row Bar for Maximum Reading Space */
+#topBar{
+  flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:5px;
+  padding:3px 6px 5px;background:var(--brand);color:#ffffff;
+  border-bottom:1px solid rgba(184,149,85,.45);min-height:32px;flex-wrap:nowrap;
+}
+.brand-wrap{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 auto}
+#scriptSidebarBtn{flex:none}
+.brand-titles{display:flex;flex-direction:column;min-width:0;flex:1}
+#scriptContext{
+  font:800 11.5px/1.2 var(--font-heading);color:#ffffff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-sub-row{display:flex;align-items:center;gap:4px;min-width:0;margin-top:1px}
+#scriptBadge{
+  flex:none;font:800 9.5px/1.25 var(--font-body);color:#123F35;background:#F1D8A0;
+  border-radius:999px;padding:0 6px;white-space:nowrap;
+}
+#lessonMeta{
+  display:none;font:700 10px/1.25 var(--font-body);color:#F1D8A0;opacity:.88;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media(min-width:980px){#lessonMeta{display:inline}}
+#topControlsWrap{
+  flex:0 0 auto;display:flex;align-items:center;flex-wrap:nowrap;gap:3px;justify-content:flex-end;
+}
+.top-quick-group{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:3px}
+.top-sep{width:1px;height:16px;background:rgba(241,216,160,.32);margin:0 1px;flex:none}
+#headBtns{flex:0 0 auto;display:flex;align-items:center;gap:3px}
+.top-icon{
+  appearance:none;position:relative;display:inline-grid;place-items:center;
+  min-width:24px;height:24px;border:1px solid rgba(255,255,255,.24);border-radius:6px;
+  background:rgba(255,255,255,.10);color:#ffffff;padding:3px;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.top-icon svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.top-icon:active{transform:scale(.94)}
+.top-icon.act,.top-icon[aria-pressed="true"]{background:#246252;border-color:#F1D8A0;color:#ffffff}
+#wakeLockBtn.awake::after{
+  content:'';position:absolute;top:2px;left:2px;width:5px;height:5px;border-radius:50%;
+  background:#34d399;box-shadow:0 0 0 1px var(--brand);pointer-events:none;
+}
+.top-icon.script-warning{color:#fde68a;border-color:#f59e0b}
+#pbar{position:absolute;right:0;bottom:0;height:2px;width:0%;background:var(--gold);transition:width .22s ease}
+
+/* Header-integrated Quick Controls (Bold, Edit, Scope) */
+#topBar .script-pill-btn{
+  height:24px;padding:0 6px;border:1px solid rgba(255,255,255,.26);border-radius:6px;
+  background:rgba(255,255,255,.10);color:#ffffff;font-size:10.5px;gap:3px;
+}
+#topBar .script-pill-btn svg{width:12px;height:12px}
+#topBar .script-pill-btn.act,#topBar .script-pill-btn[aria-pressed="true"]{
+  background:#246252;border-color:#F1D8A0;color:#ffffff;
+}
+#topBar #scriptRead{background:#059669;border-color:#6ee7b7;color:#ffffff}
+#topBar #scriptScopeSeg{
+  height:24px;border:1px solid rgba(255,255,255,.26);border-radius:6px;
+  background:rgba(255,255,255,.10);
+}
+#topBar .sp-seg-btn{color:rgba(255,255,255,.82);padding:0 5px;font-size:10px}
+#topBar .sp-seg-btn.act{background:#F1D8A0;color:#123F35}
+body.focus-mode .top-quick-group,body.focus-mode .top-sep,body.focus-mode .cue-meta-bar{display:none}
+.script-pill-btn{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:28px;padding:0 9px;border:1px solid var(--sp-border);border-radius:7px;
+  background:var(--sp-btn-bg);color:var(--sp-btn-ink);cursor:pointer;
+  font:800 11.5px/1 var(--font-body);white-space:nowrap;transition:background .14s,border-color .14s,transform .1s;
+}
+.script-pill-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.script-pill-btn:active:not(:disabled){transform:scale(.96)}
+.script-pill-btn:disabled{opacity:.38;cursor:default}
+.script-pill-btn.act,.script-pill-btn[aria-pressed="true"]{background:var(--sp-act-bg);border-color:var(--sp-act-border);color:var(--sp-act-ink)}
+#scriptRead{background:#047857;border-color:#047857;color:#ffffff}
+#scriptScopeSeg{
+  display:inline-flex;align-items:center;border:1px solid var(--sp-border);border-radius:7px;overflow:hidden;
+  background:var(--sp-btn-bg);height:28px;
+}
+.sp-seg-btn{
+  appearance:none;border:0;background:transparent;color:var(--sp-muted);
+  height:100%;padding:0 8px;cursor:pointer;font:800 11px/1 var(--font-body);
+  white-space:nowrap;transition:background .15s,color .15s;
+}
+.sp-seg-btn.act{background:var(--sp-act-bg);color:var(--sp-act-ink)}
+
+/* Font Size Slider & Display Box inside Style Settings */
+.sp-font-slider-row{
+  display:flex;align-items:center;gap:8px;
+}
+#scriptFontRange{
+  flex:1;min-width:0;height:24px;margin:0;cursor:pointer;accent-color:var(--brand);
+}
+body.script-dark #scriptFontRange{accent-color:#67b8d6}
+.sp-size-box{
+  flex:none;min-width:44px;height:28px;padding:0 8px;
+  display:inline-grid;place-items:center;
+  border:1px solid var(--sp-border);border-radius:7px;
+  background:var(--sp-btn-bg);color:var(--sp-btn-ink);
+  font:800 13px/1 var(--font-heading);text-align:center;
+}
+
+/* Popovers (Bottom-Sheet / Floating Friendly for Tablet) */
+.sp-popover{
+  position:fixed;top:36px;left:8px;width:min(300px,calc(100vw - 16px));z-index:35;
+  display:flex;flex-direction:column;gap:8px;padding:10px;
+  background:var(--sp-pop-bg);color:var(--sp-pop-ink);
+  border:1.5px solid var(--sp-pop-border);border-radius:12px;
+  box-shadow:0 12px 32px rgba(0,0,0,.32);max-height:calc(100dvh - 46px);overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.sp-sec-label{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font:800 11.5px/1.25 var(--font-heading);color:var(--sp-pop-ink);margin-bottom:4px;
+}
+.sp-select{
+  width:100%;height:32px;appearance:none;-webkit-appearance:none;
+  background-color:var(--sp-btn-bg);color:var(--sp-pop-ink);
+  border:1px solid var(--sp-border);border-radius:8px;padding:0 10px 0 30px;
+  font:700 12.5px/1 var(--font-body);cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 8px center;
+}
+.sp-select option{background:var(--sp-pop-bg);color:var(--sp-pop-ink)}
+.sp-swatches-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.sp-swatch{
+  appearance:none;width:24px;height:24px;border-radius:50%;padding:0;cursor:pointer;
+  border:1.5px solid var(--sp-border);box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.sp-swatch.act{border-color:var(--gold);box-shadow:0 0 0 2.5px var(--gold);transform:scale(1.06)}
+.sp-color-pick{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--sp-muted);
+  cursor:pointer;overflow:hidden;background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#8b5cf6,#ef4444);
+}
+.sp-color-pick input[type="color"]{position:absolute;inset:-6px;width:40px;height:40px;opacity:0;cursor:pointer;border:0;padding:0}
+.sp-lh-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.sp-toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 8px;border:1px solid var(--sp-border);border-radius:8px;background:var(--sp-btn-bg);
+  font:700 12px/1.3 var(--font-body);cursor:pointer;
+}
+.sp-toggle-row input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer}
+.sp-style-footer{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-top:6px;border-top:1px solid var(--sp-border)}
+.sp-style-footer .script-pill-btn{height:28px;padding:0 5px;font-size:11px}
+.sp-menu-item{
+  appearance:none;display:flex;align-items:center;gap:8px;width:100%;min-height:34px;
+  padding:6px 10px;border:1px solid var(--sp-border);border-radius:8px;
+  background:var(--sp-btn-bg);color:var(--sp-pop-ink);cursor:pointer;text-align:right;
+  font:800 12px/1.3 var(--font-body);
+}
+.sp-menu-item svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+
+#topBar{position:sticky;top:0;z-index:5;padding-top:calc(3px + env(safe-area-inset-top,0px));flex-wrap:wrap;min-height:40px}
+#topBar .top-icon{min-width:30px;height:30px}#topBar .top-icon svg{width:16px;height:16px}
+#topBar .script-pill-btn{height:30px}
+.sp-popover{top:48px}
+#doc{max-width:none}body.narrow #doc{max-width:920px}
+body.focus-mode .top-quick-group,body.focus-mode .top-sep{display:none}
+@media(max-width:600px){#scriptContext{display:none}}
+@media print{#topBar,.sp-popover{display:none!important}}
 </style>
 </head>
 <body>
-<div id="top">
-  <button id="bToc">العناوين</button>
-  <span class="sp"></span>
-  <button id="bUndo" hidden>تراجع</button>
-  <button id="bEdit">تعديل</button>
-  <button id="bPlay">▶ تمرير</button>
-  <button id="bMenu" aria-label="الإعدادات" aria-expanded="false">⚙</button>
+<header id="topBar">
+  <div class="brand-wrap"><button type="button" class="top-icon" id="bToc" title="العناوين" aria-label="العناوين"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="4" cy="18" r="1.5"/></svg></button>
+    <div class="brand-titles"><span id="scriptContext"></span></div></div>
+  <div id="topControlsWrap">
+    <div class="top-quick-group">
+      <button type="button" class="script-pill-btn" id="bBold">عريض</button>
+      <button type="button" class="script-pill-btn" id="bEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-12 12-6 1 1-6Z"/><path d="m14 5 5 5"/></svg><span id="lEdit">تعديل</span></button>
+      <button type="button" class="script-pill-btn" id="bUndo" hidden>تراجع</button>
+    </div>
+    <span class="top-sep"></span>
+    <div id="headBtns">
+      <button type="button" class="top-icon" id="bWake" title="إبقاء الشاشة مضاءة" aria-label="إبقاء الشاشة مضاءة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+      <button type="button" class="top-icon" id="bPlay" title="التمرير التلقائي" aria-label="التمرير التلقائي"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></button>
+      <button type="button" class="top-icon" id="bFocus" title="وضع القراءة الصافية" aria-label="وضع القراءة الصافية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      <button type="button" class="top-icon" id="bStyle" title="إعدادات الخط والألوان" aria-label="إعدادات الخط والألوان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-.9 2-1.7 0-.8-.5-1.3-.5-2 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/></svg></button>
+      <button type="button" class="top-icon" id="bFiles" title="الحفظ والطباعة" aria-label="الحفظ والطباعة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></svg></button>
+      <button type="button" class="top-icon" id="bFs" title="ملء الشاشة" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="styleMenu" class="sp-popover" hidden>
+  <div><label class="sp-sec-label" for="gFont">خط القراءة</label><select id="gFont" class="sp-select"></select></div>
+  <div><label class="sp-sec-label" for="gSize">حجم الخط</label><div class="sp-font-slider-row"><input type="range" id="gSize" min="14" max="64"><output class="sp-size-box" id="sizeVal"></output></div></div>
+  <div><div class="sp-sec-label">تباعد الأسطر</div><div class="sp-lh-row">
+    <button type="button" class="script-pill-btn" data-lh="1.7">عادي</button><button type="button" class="script-pill-btn" data-lh="1.9">مريح</button><button type="button" class="script-pill-btn" data-lh="2.2">واسع</button></div></div>
+  <div><div class="sp-sec-label">لون الخلفية</div><div class="sp-swatches-row"><span class="sp-swatches-row" id="bgSw"></span><label class="sp-color-pick" title="لون مخصص"><input type="color" id="gBg"></label></div></div>
+  <div><div class="sp-sec-label">لون الخط</div><div class="sp-swatches-row"><span class="sp-swatches-row" id="fgSw"></span><label class="sp-color-pick" title="لون مخصص"><input type="color" id="gFg"></label></div></div>
+  <div class="sp-style-footer">
+    <button type="button" class="script-pill-btn" id="preLight">ورقي عريض</button><button type="button" class="script-pill-btn" id="preDark">داكن مريح</button><button type="button" class="script-pill-btn" id="preHc">تباين عالٍ</button></div>
+  <div><label class="sp-sec-label" for="speed">سرعة التمرير</label><input type="range" id="speed" min="15" max="140" style="width:100%"></div>
+  <label class="sp-toggle-row"><span>عمود قراءة مريح (توسيط النص)</span><input type="checkbox" id="optNarrow"></label>
+  <div hidden><button type="button" class="script-pill-btn" id="bExp">إظهار التوسع</button></div>
 </div>
-<div id="menu" hidden>
-  <label>سرعة التمرير <input type="range" id="speed" min="15" max="140" value="42"></label>
-  <div class="m"><span>حجم الخط</span><span><button id="bSm">أ−</button> <button id="bBig">أ+</button></span></div>
-  <label>نوع الخط <select id="gFont"></select></label>
-  <div class="m"><span>خط عريض</span><button id="bBold">عريض</button></div>
-  <label>لون الخلفية <input type="color" id="gBg"></label>
-  <label>لون الخط <input type="color" id="gFg"></label>
-  <div class="m" hidden><span>التوسع في الشرح</span><button id="bExp">إظهار</button></div>
-  <hr>
-  <button id="bPub">حفظ على الرابط</button>
-  <button id="bSave">حفظ نسخة</button>
-  <button id="bPrint">طباعة</button>
-  <button id="bFs">ملء الشاشة</button>
-  <button id="bReset" hidden>استرجاع الصفحة الأصلية</button>
+<div id="fileMenu" class="sp-popover" hidden>
+  <button type="button" class="sp-menu-item" id="bPub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg><span>حفظ على الرابط</span></button>
+  <button type="button" class="sp-menu-item" id="bSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>حفظ نسخة HTML</span></button>
+  <button type="button" class="sp-menu-item" id="bPrint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>طباعة</span></button>
+  <button type="button" class="sp-menu-item" id="bReset" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v5h16v-5"/></svg><span>استرجاع الصفحة الأصلية</span></button>
 </div>
-<div id="doc" spellcheck="false"><h2><span style="color: #123F35;">شرح فصل في أحكام البُغاة</span></h2><div class="p">بسم الله الرحمن الرحيم، والحمد لله رب العالمين، والصلاة والسلام على سيدنا محمد وآله وصحبه أجمعين.</div><div class="p">هذا شرحٌ وافٍ ومفصَّل لنصِّ درس <span style="color: #C62828;">«فصل في أحكام البُغاة»</span> من كتاب <span style="color: #C62828;">«تيسير التقريب»</span> (وهو ملخَّص تعليمي لكتاب «فتح القريب المجيب» لابن قاسم الغزِّي شارح «متن أبي شجاع»)، مستمدٌّ وموثَّقٌ من أمهات كتب المذهب الشافعي والتفسير واللغة في <span style="color: #C62828;">المكتبة الشاملة</span> (كـ«فتح القريب»، و«الإقناع» للخطيب الشربيني، و«حاشية البجيرمي على الخطيب»، و«كفاية الأخيار»، و«مغني المحتاج»، و«نهاية المحتاج» مع حاشيتَي الشبراملسي والرشيدي، و«تحفة المحتاج»، و«حاشية البجيرمي على المنهج»، و«الحاوي الكبير» للماوردي، و«التذهيب» و«الفقه المنهجي»، وتفسيرَي القرطبي وابن كثير والجلالين، و«مختار الصحاح» و«المصباح المنير»).</div><h2><span style="color: #123F35;">تمهيد: موقع الباب في الفقه الشافعي وحكمة ترتيبه</span></h2><div class="p">ذكر الفقهاء الشافعيةُ بابَ «البُغاة» عقب باب «الصيال» (الدفع عن النفس والمال والحريم) وقبل «الردة» و«قتال الكفار»، وقد نبّه المحشون (كالبجيرمي والشبراملسي) على الحكمة من هذا الترتيب من وجهين:</div><div class="p">1. أن باب الصيال يقرّر عدم الضمان عند الدفع المشروع، فجاء باب البغاة بعده كالاستثناء من ضمان القتل والإتلاف، ولأن قتال البغاة يُشبه <span style="color: #C62828;">دفع الصائل</span> في وجوب التدرج فيه بالاقتصار على الأدنى فالأدنى والأسهل فالأسهل.</div><div class="p">2. أن الشارع شرع قتال ثلاث طوائف متدرجة في الغِلَظ: <span style="color: #C62828;">البُغاة</span> (مسلمون متأولون يُردّون إلى الطاعة بالأخف فالأخف)، ثم <span style="color: #C62828;">المرتدون</span>، ثم <span style="color: #C62828;">الكفار الأصليون</span>.</div><h2><span style="color: #123F35;">أولًا: تعريف البُغاة لغةً وصرفًا واصطلاحًا وتحقيق قيوده</span></h2><div class="p sub"><span style="color: #C62828;">نص الكتاب:</span></div><div class="p sub">«البُغاة: هم فرقة مسلمون مخالفون للإمام العادل؛ بأن خرجوا عن طاعته بعد انقيادهم له، أو منع حق توجه إليهم كزكاة. ومفرد البُغاة باغٍ من البَغْي وهو الظلم.»</div><div class="p"><span style="color: #123F35;">1. التحقيق اللغوي والصرفي</span></div><div class="p">• <span style="color: #C62828;">البُغاة:</span> جمعُ <span style="color: #C62828;">باغٍ</span> (وهو اسم فاعل منقوص، تُحذف ياؤه رفعًا وجرًا ويُنوَّن تنوين عِوَض: «باغٍ»، وتثبت نصبًا: «باغيًا»).</div><div class="p">• <span style="color: #C62828;">وزن الجمع وأصله الصرفي:</span> أصل «بُغاة» هو <span style="color: #C62828;">«بُغَيَة»</span> (على وزن فُعَلَة)، تحرّكت الياء وانفتح ما قبلها فقُلبت ألفًا، وتُنصب هذه التاء بالفتحة نحو «قُضاة»؛ لأن الألف منقلبة عن أصل لا زائدة (كما بيّنه البجيرمي).</div><div class="p">• <span style="color: #C62828;">البَغْي في اللغة:</span> مصدر «بغى يبغي» من باب «رمى»، ويطلق على <span style="color: #C62828;">الظلم، والتعدّي، والعلو، والاستطالة، والفساد، وكلِّ مجاوزةٍ وإفراطٍ عن الحدّ المقدَّر للشيء</span> (انظر: مختار الصحاح، المصباح المنير، الإقناع، إتحاف الأريب).</div><div class="p sub">• وسمِّي الخارجون بُغاةً لظلمهم وعدولهم عن الحق ومجاوزتهم ما حدّه الله وشرعه من وجوب طاعة الإمام (ومن هذا المعنى سُمِّيت الزانية «بغيًّا» وبَغِيّةً لتعديها الحد). كما يُستعمل «البَغْي» بمعنى الطلب (نحو: بغى ضالته بُغاءً).</div><div class="p"><span style="color: #123F35;">2. شرح قيود التعريف الاصطلاحي ومسائلها المذهبية</span></div><div class="p">تحت كل كلمة في تعريف المصنف مسألةٌ فقهيةٌ حقّقها أئمة الشافعية:</div><div class="p">1. <span style="color: #C62828;">«هم فرقة»</span>:</div><div class="p sub">• أي جماعة مجتمعون ذوو شوكة؛ ليخرج <span style="color: #C62828;">الآحاد والأفراد</span>؛ فإن الفرد الواحد أو الأفراد القليلين الذين يسهل ضبطهم ليسوا بغاةً ولو كان لهم تأويل، كعبد الرحمن بن ملجم الذي قتل عليًّا رضي الله عنه متأولًا بأنه وكيل امرأة قتل عليٌّ أباها، فلم يُعطَ حكم البغاة بل اقتُصَّ منه لانتفاء شوكته (كما نصّ الشافعي والماوردي والخطيب).</div><div class="p">2. <span style="color: #C62828;">«مسلمون»</span>:</div><div class="p sub">• قيدٌ يُخرج الكفار الأصليين (الحربيين والمعاهدين)، ويُخرج <span style="color: #C62828;">المرتدين</span>؛ فإن المرتدين إذا تحزّبوا ونصبوا القتال لا تثبت لهم أحكام البغاة في الأصح، بل يُقاتَلون قتالَ المرتدين (وقد نصّ في تحفة المحتاج ونهاية المحتاج على أن اشتراط الإسلام مُراد، وإن ذكر بعض الشراح كالقليوبي احتمال شمول «مسلمون ولو فيما مضى» لدفع اعتراض التمثيل بتأويل المرتدين، كما سيأتي في مسألة الضمان).</div><div class="p sub">• <span style="color: #C62828;">حكم الخوارج في المذهب الشافعي:</span> وهم فرقة من المبتدعة يكفّرون مرتكب الكبيرة ويحكمون بحبوط عمله وتخليده في النار، وبأن دار الإسلام تصير دار كفر بظهور الكبائر، ويتركون الجمعة والجماعة خلف الأئمة لاعتقادهم كفرهم بإقرارهم على المعاصي.</div><div class="p sub" style="margin-inline-start: 2.4em;">• <span style="color: #C62828;">هل يكفرون أو يفسقون؟</span> الأصح عند الشافعية أنهم <span style="color: #C62828;">لا يكفرون</span>، بل <span style="color: #C62828;">لا يُفسَّقون</span> ما لم يقاتلوا لأنهم لم يفعلوا محرمًا في اعتقادهم (وإن أثِموا وأخطؤوا في الاعتقاد)، وأما ما ورد في ذمهم ككونهم «كلاب أهل النار» فمحمول على أحوال الآخرة لا أحكام الدنيا من قبول الشهادة ونحوها. نعم، إن صرّحوا بسبّ الإمام أو أهل العدل عُزِّروا، بخلاف ما لو عرّضوا؛ لأن عليًّا رضي الله عنه قال للخارجي الذي عرّض بتخطئته قائلًا «لا حكم إلا لله»: «كلمة حق أريد بها باطل، لكم علينا ثلاث: لا نمنعكم مساجد الله أن تذكروا فيها اسمه، ولا نمنعكم الفيء ما دامت أيديكم معنا، ولا نبدأكم بقتال».</div><div class="p sub" style="margin-inline-start: 2.4em;">• <span style="color: #C62828;">حكم قتالهم:</span> ما داموا في قبضتنا ولم يقاتلوا ولم نتضرر بهم (بإظهار البدعة والدعوة إليها) <span style="color: #C62828;">تُركوا</span>، فإن تضررنا بهم تعرّضنا لهم حتى يزول الضرر، وإن <span style="color: #C62828;">قاتلوا</span> أو <span style="color: #C62828;">خرجوا عن قبضتنا</span> قُوتلوا، وحكمهم عند الجمهور (وهو المعتمد عند الخطيب والرملي وابن حجر، خلافًا للماوردي والمنهاج في ظاهر كلامهما) <span style="color: #C62828;">كحكم قطاع الطريق</span> إن قصدوا إخافة الطريق فيتحتم قتل القاتل منهم، وإلا فلا يتحتم قتلهم بل يُقتص منهم كغيرهم إذا قتلوا مكافئًا.</div><div class="p">3. <span style="color: #C62828;">«مخالفون للإمام العادل»</span>:</div><div class="p sub">• <span style="color: #C62828;">تنبيه مذهبي دقيق على لفظ «العادل»:</span> جرى المصنف هنا على عبارة «فتح القريب» و«الأم» و«الروضة» بتقييد الإمام بـ«العادل»؛ والمقصود به عند المتقدمين <span style="color: #C62828;">إمام أهل العدل</span> (أي الإمام الحق الذي انعقدت إمامته الشرعية)، لا اشتراط عدالته الشخصية! بدليل أن المعتمد في المذهب الشافعي (كما صرّح النووي في المنهاج والخطيب في الإقناع والمغني والرملي في النهاية وابن حجر في التحفة): أنهم بغاة بمخالفة <span style="color: #C62828;">الإمام ولو كان جائرًا فاسقًا</span> في غير معصية الله؛ لأنه يحرم الخروج على الإمام الجائر بعد استقرار الأمر (نقل النووي في شرح مسلم الإجماع على ذلك، وأجاب المتأخرون عن خروج الحسين رضي الله عنه على يزيد وعبد الله بن الزبير على عبد الملك ومعهما جمع من السلف بأن الإجماع المقصود هو إجماع الطبقة المتأخرة بعد انقضاء عصر الصحابة واستقرار الأمر؛ لأن في الخروج فتنةً أعظم من جور الإمام).</div><div class="p sub">• <span style="color: #C62828;">إشارة إلى شروط الإمام الأعظم وطرق انعقاد الإمامة</span> (كما أوردها الخطيب الشربيني في آخر فصل البغاة في الإقناع):</div><div class="p sub" style="margin-inline-start: 2.4em;">• تنعقد الإمامة (وهي فرض كفاية) بثلاث طرق: <span style="color: #C62828;">الأولى:</span> بيعة أهل الحل والعقد من العلماء ووجوه الناس المتيسّر اجتماعهم، <span style="color: #C62828;">الثانية:</span> استخلاف الإمام السابق لمن يعيّنه في حياته وقبوله في حياته (كما استخلف أبو بكر عمرَ رضي الله عنهما) أو جعله شورى بين جمع (كعمر مع الستة)، <span style="color: #C62828;">الثالثة:</span> استيلاء متغلّب مسلم ولو غير مستجمع للشروط.</div><div class="p">4. <span style="color: #C62828;">«بأن خرجوا عن طاعته بعد انقيادهم له»</span>:</div><div class="p sub">• <span style="color: #C62828;">معنى الخروج عن طاعته:</span> أي عدم الانقياد له (ولو في أمر مباح فيه مصلحة ظاهرة، فضلًا عن الواجب أو السعي في عزله وخلعه).</div><div class="p sub">• <span style="color: #C62828;">تحقيق قيد «بعد انقيادهم له»:</span> هذا القيد المذكور في «تيسير التقريب» وقع في عبارة بعض المصنفين، لكن <span style="color: #C62828;">المعتمد الصحيح في المذهب الشافعي</span> (كما صرّح الرملي في النهاية، وابن حجر في التحفة، والبجيرمي في حاشيته على الخطيب) أنه <span style="color: #C62828;">ليس بشرط</span>؛ بل يتحقق البغي بعدم الانقياد له <span style="color: #C62828;">سواء سبق منهم انقياد له أم لم يسبق</span>.</div><div class="p">5. <span style="color: #C62828;">«أو منع حق توجه إليهم كزكاة»</span>:</div><div class="p sub">• المراد بالحق المتوجِّه عليهم: أي ما لَزِمَهم أداؤه شرعًا وطالَبهم به الإمام؛ فإن منعوا ما طَلبه الإمام منهم <span style="color: #C62828;">ظلمًا بغير حق</span> مع انقيادهم في الباقي فليسوا بغاة (كما نصّ الشبراملسي في حاشيته على النهاية).</div><div class="p sub">• ويشمل الحق الممنوع كلَّ حق ماليّ أو غير مالي (لله أو للآدمي)، كما سيأتي تفصيله في الشرط الثاني.</div><div class="p sub">• <span style="color: #C62828;">مسألة دقيقة في الزكاة:</span> لو امتنع قوم من دفع الزكاة للإمام وقالوا: «نحن نفرّقها بأنفسنا في أهل السهمان من فقرائنا ومستحقينا»، فقد نصّ الرملي في النهاية والبجيرمي على أنه <span style="color: #C62828;">لا يجب قتالهم</span> حينئذٍ، وإنما <span style="color: #C62828;">يُباح</span> فقط؛ لأن أصل الفريضة لم يُمنع عن مستحقيها.</div><div class="p"><span style="color: #123F35;">3. الوصف الديني والشرعي للبغاة</span></div><div class="p">قرّر فقهاء الشافعية (كما في المغني والنهاية والتحفة وكفاية الأخيار) أن <span style="color: #C62828;">وصف البغي ليس اسم ذمٍّ ولا يقتضي الكفر ولا الفسق</span>، ولا يخرجون به عن الإيمان ولا عن العدالة ما داموا يعتمدون تأويلًا محتملًا؛ فهم عند أنفسهم مجتهدون متأولون وإن كانوا مخطئين في الواقع. وأما الأحاديث الواردة في التغليظ على الخارجين (كحديث: «من حمل علينا السلاح فليس منا» و«من فارق الجماعة قيد شبر...») فمحمولة على من خرج <span style="color: #C62828;">بلا تأويل</span> أو <span style="color: #C62828;">بتأويل قطعي البطلان</span>، أو في حق مَن ليست له أهلية للنظر والاجتهاد ولم يُعذر.</div><h2><span style="color: #123F35;">ثانيا: الأدلة الشرعية للدرس وتفسير آية الحجرات</span></h2><div class="p sub"><span style="color: #C62828;">نص الكتاب:</span></div><div class="p sub">«دليل البغي من الكتاب قوله تعالى: <span style="color: #2E7D32;">﴿وَإِن طَائِفَتَانِ مِنَ الْمُؤْمِنِينَ اقْتَتَلُوا فَأَصْلِحُوا بَيْنَهُمَا فَإِن بَغَتْ إِحْدَاهُمَا عَلَى الْأُخْرَى فَقَاتِلُوا الَّتِي تَبْغِي حَتَّى تَفِيءَ إِلَى أَمْرِ اللَّهِ فَإِن فَاءَتْ فَأَصْلِحُوا بَيْنَهُمَا بِالْعَدْلِ وَأَقْسِطُوا إِنَّ اللَّهَ يُحِبُّ الْمُقْسِطِينَ﴾ [الحجرات: 9]</span>.»</div><div class="p"><span style="color: #123F35;">1. تفسير الآية ولطائفها البيانية (من القرطبي وابن كثير والجلالين والحاوي الكبير)</span></div><div class="p">• <span style="color: #C62828;">سبب النزول:</span> وردت فيه روايات عدة:</div><div class="p sub">1. في الصحيحين عن أنس رضي الله عنه: أن النبي ﷺ ركب حمارًا فمرّ بعبد الله بن أُبيّ بن سلول (وقيل بال حماره أو راث)، فأمسك ابنُ أُبيّ أنفَه وقال: إليك عني فقد آذاني نتن حمارك، فغضب عبد الله بن رواحة وقال: والله لحمار رسول الله ﷺ أطيب ريحًا منك، فغضب لكلٍّ قومُه، واقتتلوا بالأيدي والجريد والنعال، فنزلت الآية.</div><div class="p sub">2. وروى مجاهد وسعيد بن جبير أنها نزلت في اقتتال حيَّين من الأوس والخزرج بالعصيّ والنعال.</div><div class="p sub">3. وروى السدِّي أنها نزلت في شأن امرأة من الأنصار (أم زيد) حبسها زوجها عن زيارة أهلها فتدافع قومُه وقومُها بالنعال، فأصلح النبي ﷺ بينهم.</div><div class="p">• <span style="color: #C62828;">النكتة النحوية والبيانية:</span></div><div class="p sub">• عبّر بـ<span style="color: #2E7D32;">﴿اقْتَتَلُوا﴾</span> بصيغة الجمع بعد التثنية <span style="color: #2E7D32;">﴿طَائِفَتَانِ﴾</span> مراعاةً <span style="color: #C62828;">للمعنى</span> لأن كل طائفة جماعة ذات أفراد، ثم أعاد الضمير مثنًّى في <span style="color: #2E7D32;">﴿بَيْنَهُمَا﴾</span> مراعاةً <span style="color: #C62828;">للفظ</span>. والطائفة في اللغة والشرع تتناول الواحد فما فوقه (كما قال ابن عباس).</div><div class="p">• <span style="color: #C62828;">معاني مفردات الآية وتوجيهها:</span></div><div class="p sub">• <span style="color: #2E7D32;">﴿فَأَصْلِحُوا بَيْنَهُمَا﴾</span> (الأولى): الدعوة إلى كتاب الله والوعظ والنصيحة وكفّهما عن القتال.</div><div class="p sub">• <span style="color: #2E7D32;">﴿فَإِن بَغَتْ إِحْدَاهُمَا عَلَى الْأُخْرَىٰ﴾</span>: أي تعدّت ورفضت الصلح واستطالت على الأخرى.</div><div class="p sub">• <span style="color: #2E7D32;">﴿حَتَّىٰ تَفِيءَ إِلَىٰ أَمْرِ اللَّهِ﴾</span>: الفيء هو الرجوع؛ قيل: حتى ترجع إلى الصلح الذي أمر الله به (سعيد بن جبير)، وقيل: إلى كتاب الله وسنة رسوله ﷺ (قتادة)، وفسّر الشافعي رضي الله عنه الفيئة هنا بترك القتال وبالعود إلى الطاعة أو الهزيمة (كما في كفاية الأخيار).</div><div class="p sub">• <span style="color: #2E7D32;">﴿فَأَصْلِحُوا بَيْنَهُمَا بِالْعَدْلِ﴾</span> (الثانية): أي احملوهما على الإنصاف وافصلوا بينهما بالقضاء العدل وحكم الله (قال ابن عباس: ومن العدل في ذلك ألا يُطالبوا بما أُتلف في الحرب من دم أو مال لئلا ينفروا عن الصلح).</div><div class="p sub">• <span style="color: #2E7D32;">﴿وَأَقْسِطُوا إِنَّ اللَّهَ يُحِبُّ الْمُقْسِطِينَ﴾</span>: القسط هو العدل والإنصاف، أي اعدلوا في ترك الهوى والميل، وفي ترك المؤاخذة الجائرة. وفي الحديث الصحيح أن المقسطين عند الله على منابر من نور عن يمين العرش.</div><div class="p"><span style="color: #123F35;">2. وجوه الاستدلال من الآية على أحكام البغاة</span></div><div class="p">بيّن الماوردي والخطيب الشربيني والبجيرمي والسبكي أن هذه الآية أصلٌ عظيم في الباب من جهتين:</div><div class="p">1. <span style="color: #C62828;">وجه دلالتها على قتال البغاة الخارجين على الإمام</span> (مع أن ظاهر الآية في اقتتال طائفتين من المؤمنين ولم يُذكر فيها الإمام صراحة):</div><div class="p sub">• <span style="color: #C62828;">الوجه الأول (بالشمول والعموم):</span> لأن «طائفتان» نكرة في سياق الشرط، والنكرة في سياق الشرط تعمّ عند جمع من الأصوليين، فيشمل ذلك ما لو كانت إحدى الطائفتين هي الإمامَ وأهل العدل معه، والطائفة الأخرى هي البُغاةَ.</div><div class="p sub">• <span style="color: #C62828;">الوجه الثاني (بالاقتضاء والقياس الأولوي):</span> إن قيل إن النكرة لا تعمّ هنا، فالمراد طائفتان من عموم المؤمنين؛ وإذا أمر الله بقتال طائفةٍ بغَتْ على طائفة من الرعية، فقتال الطائفة الباغية على الإمام الأعظم واجبٌ <span style="color: #C62828;">من باب أولى</span>. (قال البجيرمي: وهذا هو منشأ ترديد الشراح بين قولهم: «تشملُه بعمومها، أو تقتضيه»).</div><div class="p">2. <span style="color: #C62828;">بقاء الإيمان والأخوّة الإسلامية مع البغي:</span></div><div class="p sub">• استدل البخاري والشافعية بهذه الآية مع الآية التي تليها مباشرةً: <span style="color: #2E7D32;">﴿إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ﴾ [الحجرات: 10]</span> على أن <span style="color: #C62828;">البغي والقتال لا يُخرجان المسلم من الإيمان</span> ولا يُحبطان إخوّته الدينية، ردًّا على الخوارج والمعتزلة.</div><div class="p"><span style="color: #123F35;">3. الأدلة من السنة النبوية وإجماع الصحابة</span></div><div class="p">أشارت كتب الشافعية (كـ«التذهيب» و«الحاوي» و«تحفة المحتاج إلى أدلة المنهاج») إلى أدلة مكملة من السنة والإجماع:</div><div class="p">• <span style="color: #C62828;">من السنة:</span></div><div class="p sub">1. حديث عَرْفَجة رضي الله عنه أن النبي ﷺ قال: <span style="color: #1565C0;">«مَنْ أَتَاكُمْ وَأَمْرُكُمْ جَمِيعٌ عَلَى رَجُلٍ وَاحِدٍ، يُرِيدُ أَنْ يَشُقَّ عَصَاكُمْ، أَوْ يُفَرِّقَ جَمَاعَتَكُمْ، فَاقْتُلُوهُ»</span> (رواه مسلم).</div><div class="p sub">2. حديث ابن عمر عن ابن مسعود رضي الله عنهما أن النبي ﷺ قال: <span style="color: #1565C0;">«يَا ابْنَ مَسْعُودٍ، أَتَدْرِي مَا حُكْمُ اللهِ فِيمَنْ بَغَى مِنْ هَذِهِ الأُمَّةِ؟... فَإِنَّ حُكْمَ اللهِ فِيهِمْ أَنْ لَا يُتْبَعَ مُدْبِرُهُمْ، وَلَا يُقْتَلَ أَسِيرُهُمْ، وَلَا يُذَفَّفَ عَلَى جَرِيحِهِمْ»</span>، وفي رواية: <span style="color: #1565C0;">«وَلَا يُقَسَّمَ فَيْؤُهُمْ»</span> (رواه الحاكم والبيهقي).</div><div class="p sub">3. قوله ﷺ لعمار بن ياسر رضي الله عنه: <span style="color: #1565C0;">«تقتلك الفئة الباغية»</span>.</div><div class="p">• <span style="color: #C62828;">من الإجماع وسيرة الخلفاء الراشدين:</span></div><div class="p sub">• قال الإمام الشافعي رضي الله عنه: «أُخذت السيرة في قتال المشركين من النبي ﷺ، وفي قتال المرتدين من أبي بكر رضي الله عنه، وفي قتال البغاة من عليّ رضي الله عنه». فقد أجمع الصحابة على قتال البغاة بسيرة الصديق في مانعي الزكاة، وسيرة عليّ رضي الله عنه في أهل الجمل وصفين والنهروان (مع ملاحظة أن قتالهم <span style="color: #C62828;">فرض كفاية</span> إذا قام به من فيه الكفاية سقط عن الباقين، ولذا تخلّف عنه سعد بن أبي وقاص وابن عمر ومحمد بن مسلمة رضي الله عنهم باجتهادهم وقَبِل عليٌّ عذرهم).</div><h2><span style="color: #123F35;">ثالثًا: ما يجب على الإمام نحوهم (الخطوات الإجرائية قبل القتال)</span></h2><div class="p sub"><span style="color: #C62828;">نص الكتاب:</span></div><div class="p sub">«ما يجب على الإمام نحوهم: ويجب على الإمام أن يبعث إليهم رسولًا عدلًا فَطِنًا ماهرًا في المناظرة ناصحًا يسألهم عمَّا يكرهونه، فإن ذكروا له مَظْلِمة هي السبب في امتناعهم عن طاعته أزالها، فإن رجعوا إلى طاعته وإلا أعلمهم وجوبًا بالقتال.»</div><div class="p">فصّل فقهاء الشافعية في هذه المسألة أحكامًا دقيقة متتابعة:</div><div class="p"><span style="color: #123F35;">1. حكم بعث الرسول قبل القتال</span></div><div class="p">• <span style="color: #C62828;">المعتمد في المذهب الشافعي:</span> أنه <span style="color: #C62828;">يجب</span> على الإمام ألا يقاتل البغاة حتى يبعث إليهم رسولًا (وهو ظاهر كلام الشافعي والمصنف والمنهاج والإقناع، وحكى القاضي أبو الطيب وجهًا أنه مستحب).</div><div class="p">• <span style="color: #C62828;">العلة:</span> لأن الله تعالى بدأ في الآية بالأمر بالإصلاح قبل الأمر بالقتال <span style="color: #2E7D32;">﴿فَأَصْلِحُوا بَيْنَهُمَا... فَقَاتِلُوا﴾</span>، فلا يجوز تقديم ما أخّره الله؛ ولأن المقصود من قتالهم <span style="color: #C62828;">ردُّهم إلى الطاعة لا إهلاكهم وقتلهم</span>.</div><div class="p"><span style="color: #123F35;">2. صفات الرسول المبعوث وحكم اشتراطها</span></div><div class="p">ذكر المصنف أربع صفات للرسول:</div><div class="p">1. <span style="color: #C62828;">«عدلًا» (وأمينًا):</span> بالغًا عاقلًا موثوقًا في دينه وأمانته، ينقل كلام الفريقين بصدق دون زيادة أو نقصان.</div><div class="p">2. <span style="color: #C62828;">«فَطِنًا»:</span> ذكيًّا حاذقًا عارفًا بالعلوم الشرعية، وعارفًا بسياسة الحروب وأحوال الناس (قال الشبراملسي: وفائدة معرفته بالحروب أن ينبّههم إلى عواقب الحرب وما يقع من بأس أهل العدل ليُوقع الرهبة في قلوبهم فينقادوا).</div><div class="p">3. <span style="color: #C62828;">«ماهرًا في المناظرة»:</span> متمكّنًا من كشف الشُّبهات وإقامة الحجج من الكتاب والسنة.</div><div class="p">4. <span style="color: #C62828;">«ناصحًا»:</span> مخلصًا في نصيحته لأهل العدل، ومشفقًا على البغاة في دعوتهم إلى الحق والائتلاف.</div><div class="p">• <span style="color: #C62828;">تفصيل مهم (متى تجب هذه الصفات؟):</span></div><div class="p sub">فرّق الشافعية (كما في الإقناع والنهاية والبجيرمي) بين حالين للبعث:</div><div class="p sub">• إن بُعث الرسول <span style="color: #C62828;">للمناظرة وكشف الشبهات</span>: <span style="color: #C62828;">وجبت</span> فيه هذه الصفات من العدالة والفطنة والعلم والتأهل للمناظرة.</div><div class="p sub">• وإن بُعث <span style="color: #C62828;">لمجرد السؤال</span> ونقل ما يكرهونه إلى الإمام: كانت الفطنة ونحوها <span style="color: #C62828;">مستحبة</span> فقط، بل نقلوا عن ع ش جواز الاكتفاء بفاسق أو حتى كافر لمجرد تبليغ الرسالة إذا غلب على ظن الإمام أنه يصدق في النقل وأن البغاة يثقون به ويقبلون قوله.</div><div class="p"><span style="color: #123F35;">3. الخطوات العملية التي يقوم بها الرسول والإمام</span></div><div class="p">1. <span style="color: #C62828;">السؤال عمّا يكرهون (ما يَنقِمون):</span></div><div class="p sub">• يُلقي الرسول عليهم السؤال: ما الذي تكرهونه من الإمام وتنقمون عليه؟</div><div class="p sub">• <span style="color: #C62828;">القدوة السلفية في ذلك:</span> ما فعله أمير المؤمنين عليّ بن أبي طالب رضي الله عنه حين أرسل حَبْرَ الأمة <span style="color: #C62828;">عبد الله بن عباس رضي الله عنهما</span> إلى الخوارج (أهل حروراء/النهروان)، فسألهم: «ما تنقمون على ابن عم رسول الله ﷺ وختنه؟». فأوردوا ثلاث شبهات (التحكيم، والقتال دون سبي ولا غنيمة، ومحوَ اسم أمير المؤمنين في صلح التحكيم)، فناظرهم ابن عباس بكتاب الله وسنة نبيه ﷺ، فأبطل حججهم فرجع منهم جموع غفيرة (أربعة آلاف أو نحو عشرين ألفًا في الروايات) وأصرّ الباقون فقاتلهم عليٌّ رضي الله عنه.</div><div class="p">2. <span style="color: #C62828;">إزالة المظلمة أو كشف الشبهة:</span></div><div class="p sub">• إن ذكروا <span style="color: #C62828;">مَظْلِمة</span> (هي السبب في امتناعهم): وجب على الإمام إزالتها ورفعها عنهم.</div><div class="p sub" style="margin-inline-start: 2.4em;">• فائدة لغوية من حواشي الشافعية: كلمة «مَظْلِمة» يجوز فيها <span style="color: #C62828;">فتح اللام</span> على القياس لكونها مصدرًا ميميًّا، و<span style="color: #C62828;">كسرها</span> اسمًا لما يُظلَم به وهو ما أُخذ منك أو اشتُكي منه (وقيل إن المراد هنا الثاني فيُقتصر على الكسر).</div><div class="p sub">• وإن ذكروا <span style="color: #C62828;">شُبهةً علميةً</span> (كما في المغني والإقناع والنهاية؛ وقد اقتصر «تيسير التقريب» على ذكر المظلمة): كشفها الرسولُ العالمُ أو الإمامُ بالمناظرة والبيان.</div><div class="p">3. <span style="color: #C62828;">النصح والوعظ والمناظرة عند الإصرار:</span></div><div class="p sub">• إن لم يذكروا شيئًا، أو ذكروا وأزال الإمام المظلمة وكشف الشبهة ومع ذلك <span style="color: #C62828;">أصرّوا على بغيهم</span>: <span style="color: #C62828;">وعظهم ونصحهم</span> ندبًا، وخوّفهم سوء عاقبة البغي وتفريق الكلمة وشماتة الأعداء، ثم دعاهم وأعلمهم بالمناظرة وجوبًا (كما زاد في شرح المنهج).</div><div class="p">4. <span style="color: #C62828;">الإعلام بالقتال وجوبًا:</span></div><div class="p sub">• إن أصروا بعد كل ما سبق ولم يرجعوا إلى الطاعة: <span style="color: #C62828;">أعلمهم (آذنهم) الإمام وجوبًا بالقتال</span> قبل أن يُباغتهم به؛ إقامةً للحجة، واستنفاذًا لسبيل الصلح.</div><div class="p sub">• <span style="color: #C62828;">شرط زائد مهم نبه عليه الرملي والخطيب:</span> إنما يُعلمهم بالقتال ويُقاتلهم إذا علم أن في عسكره قوة وقدرة على قتالهم، وإلا أخره وجوبًا إلى أن يجتمع له من القوة ما يغلبهم به (مع التورية وإظهار الهيبة لا الضعف).</div><div class="p">5. <span style="color: #C62828;">ماذا لو طلبوا الإمهال؟ (مسألة الاستمهال):</span></div><div class="p sub">• إن طلب البغاة من الإمام أن يُمهلهم قبل القتال: <span style="color: #C62828;">اجتهد الإمام</span> وفعل ما رآه صوابًا ومصلحة:</div><div class="p sub" style="margin-inline-start: 2.4em;">• إن ظنّ أنهم يطلبون المهلة للتأمل والتفكير في الشبهة والرجوع إلى الطاعة: <span style="color: #C62828;">أمهلهم</span> قدر ما يرى باجتهاده (لا تتقيد بمدة محددة، وذكر في التهذيب يومًا أو يومين وفي المهذب ثلاثة أيام).</div><div class="p sub" style="margin-inline-start: 2.4em;">• إن ظهر له أنهم يتحيّلون لجمع العساكر وانتظار المدد والتقوّي علينا: <span style="color: #C62828;">لم يُمهلهم</span> وقاتلهم.</div><div class="p sub" style="margin-inline-start: 2.4em;">• وإن سألوا ترك القتال أبدًا مع استمرارهم على البغي: <span style="color: #C62828;">لم يُجبهم</span> إلى ذلك.</div><div class="p">6. <span style="color: #C62828;">رجوعهم إلى الطاعة:</span></div><div class="p sub">• إن رجعوا إلى الطاعة في أي مرحلة كُفَّ عنهم وقُبلت عودتهم وأُصلح بينهم.</div><div class="p">7. <span style="color: #C62828;">حالات وجوب القتال عند الماوردي:</span></div><div class="p sub">• حصر الماوردي في الحاوي وجوب القتال في وجود أحد خمسة أمور: (1) التعرض لحريم أهل العدل، (2) تعطيل جهاد المشركين بسببهم، (3) أخذهم من بيت المال ما ليس لهم، (4) امتناعهم من دفع حق وجب عليهم، (5) تظاهرهم على خلع الإمام المنعقدة بيعته. وذهب الرملي في النهاية إلى أن الأوجه وجوب قتالهم مطلقًا إذا تحققت شروط البغي ولو لم يوجد شيء من هذه الخمسة لما يتولد من بقائهم من مفاسد قد لا تتدارك (إلا في مسألة تفريق الزكاة بأنفسهم كما سبق).</div><h2><span style="color: #123F35;">رابعًا: شروط قتال البغاة وتفصيل مسائلها</span></h2><div class="p sub"><span style="color: #C62828;">نص الكتاب:</span></div><div class="p sub">«شروط قتالهم: وإذا لم يرجعوا إلى طاعة الإمام بعدما تقدم، وجب عليه قتالهم بشروط ثلاثة:</div><div class="p sub">أحدها: أن يكونوا في منعة؛ بأن تكون لهم شوكة بقوة وعدد وبمطاع فيهم، فإن كانوا أفرادًا يسهل ضبطهم فليسوا بغاة.</div><div class="p sub">ثانيها: أن يخرجوا عن قبضة الإمام، إما بترك الانقياد له، أو بمنع حق توجه عليهم سواء أكان الحق ماليًّا كالزكاة أم غير ماليٍّ كحدٍّ وقِصاصٍ.</div><div class="p sub">ثالثها: أن يكون لهم تأويل سائغ - أي محتمل - كمطالبة أهل صِفِّين بدم عثمان؛ حيث اعتقدوا أن عليًّا رضي الله عنه يعرف من قَتَل عثمان، فإن كان التأويل قطعيّ البطلان لم يعتبر، بل يكون صاحبه معاندًا، فتُجرَى عليه الأحكام قهرًا عنه.»</div><div class="p"><span style="color: #123F35;">تنبيه منهجي في نسبة الشروط</span></div><div class="p">نبّه البجيرمي في حاشيته أن ظاهر عبارة «يقاتَل أهل البغي بثلاث شرائط» يوهم أن البغي قد يتحقق بدونها وإنما هي شروط للقتال فقط؛ والحق أنها <span style="color: #C62828;">شروط لتحقق كونهم بغاةً أصلًا ولإجراء أحكام البغاة عليهم عند قتالهم</span>، وإلا فلو فُقد بعضها فإنهم قد يُقاتَلون أحيانًا لكن لا بصفتهم بغاةً، بل بصفتهم عصاةً أو قُطّاعَ طريق أو مرتدين، كما سيأتي تفصيله.</div><h2><span style="color: #123F35;">الشرط الأول: أن يكونوا في مَنَعَةٍ</span></h2><div class="p">1. <span style="color: #C62828;">الضبط اللغوي:</span> <span style="color: #C62828;">«مَنَعَة»</span> بفتح النون والعين المهملة، ويجوز تسكين النون في لغة حكاها ابن السكيت في مختار الصحاح. ومعناها: العزّ والقوة والحصانة التي تمنعهم من الغلبة عليهم بسهولة.</div><div class="p">2. <span style="color: #C62828;">ضابط الشوكة والقوة والعدد:</span></div><div class="p sub">• تتحقق الشوكة إما بـ<span style="color: #C62828;">كثرة العدد</span>، وإما بـ<span style="color: #C62828;">القوة</span> ولو كان عددهم قليلًا، وإما بـ<span style="color: #C62828;">التحصُّن بحصن</span> بشرط أن يتمكنوا بسببه من الاستيلاء على ناحية وراء الحصن ومقاومة الإمام (كما صرّح الرملي في النهاية وابن حجر في التحفة، فإن لم يستولوا على ناحية فليسوا بغاة).</div><div class="p sub">• وضابطها العملي: أن يبلغوا حدًا <span style="color: #C62828;">يمكنهم معه مقاومة الإمام</span>، ولا يندفعون ولا يمكن ردهم إلى الطاعة إلا <span style="color: #C62828;">بكلفة</span> من بذل مال، وإعداد رجال، وجمع جيش، ونصب قتال.</div><div class="p sub">• وفي مقدار العدد القليل ذي القوة نقل ابن حجر في التحفة عن إمام الحرمين القول بكون القليلين ذوي الفضل في القوة بغاةً بالاتفاق، وفُهم أن محل الاتفاق هو أحد عشر فأكثر، مع حكاية وجهين في نحو الخمسة والستة.</div><div class="p">3. <span style="color: #C62828;">مسألة «المُطاع فيهم»:</span></div><div class="p sub">• المراد بالمطاع: <span style="color: #C62828;">رئيس متبوع يصدرون عن رأيه وتجتمع كلمتهم عليه</span>؛ إذ لا قوة ولا شوكة لجماعة متفرقة الكلمة لا قائد يجمعها.</div><div class="p sub">• <span style="color: #C62828;">هل المطاع شرط مستقل رابع أم شرط لحصول الشوكة؟</span> هذا مما اختلف فيه التعبير بين كتب المذهب؛ فالمستفاد من عبارة المنهاج أنه شرط مستقل، بينما قرر الرافعي والخطيب في الإقناع والمغني وابن حجر والرملي أنه <span style="color: #C62828;">شرط لحصول الشوكة نفسها</span>، لا شرط آخر زائد عليها؛ وجمع الشوبري والبجيرمي بأن أصل الشوكة لا يتوقف على مطاع، لكن الشوكة المعتبرة شرعًا في البغي لا تقوم إلا بمطاع.</div><div class="p sub">• <span style="color: #C62828;">هل يُشترط أن يكون المطاع إمامًا منصوبًا؟</span></div><div class="p sub" style="margin-inline-start: 2.4em;">• قيل (في وجهٍ مرجوح نُسب للمعظم في القديم أو لحكاية الرافعي): يُشترط أن ينصبوا لأنفسهم إمامًا يرجعون إليه حتى لا تتعطل الأحكام بينهم.</div><div class="p sub" style="margin-inline-start: 2.4em;">• <span style="color: #C62828;">والمعتمد الأصح عند الأكثرين</span> (كما في فتح القريب والإقناع والحاوي والتحفة والنهاية): <span style="color: #C62828;">لا يُشترط أن يكون المطاع إمامًا منصوبًا</span>؛ بدليل أن عليًّا رضي الله عنه قاتل أهل الجمل ولم يكن لهم إمام منصوب، وقاتل أهل صفين قبل أن ينصبوا لأنفسهم إمامًا.</div><div class="p">4. <span style="color: #C62828;">مفهوم القيد: «فإن كانوا أفرادًا يسهل ضبطهم فليسوا بغاة»:</span></div><div class="p sub">• إذا كانوا آحادًا أو أفرادًا قلائل لا شوكة لهم ويسهل على الإمام وجنوده القبض عليهم وإجراء الحكم عليهم: فلا يثبت لهم وصف البغي ولا حُرمة البغاة، بل تُستوفى منهم الحقوق قهرًا، ويُحاسَبون على كل ما أتلفوه من نفس أو مال حتى في حال القتال، ويُقتص من القاتل منهم (كقصة ابن ملجم كما سبق).</div><h2><span style="color: #123F35;">الشرط الثاني: أن يخرجوا عن قبضة الإمام</span></h2><div class="p">1. <span style="color: #C62828;">معنى «قبضة الإمام»:</span> أي سلطانه وقهْره وطاعته، بحيث لم يعودوا تحت حكمه ونفوذ أوامره.</div><div class="p">2. <span style="color: #C62828;">مسألة خلافية مهمّة: هل يُشترط انفرادهم ببلد أو مكان يتميزون به؟</span></div><div class="p sub">• ذهب الماوردي في الحاوي الكبير والخطيب الشربيني في الإقناع والمغني (ونقله في الروضة عن جمع) إلى أن خروجهم عن قبضته يكون <span style="color: #C62828;">بانفرادهم ببلدة أو قرية أو موضع من الصحراء</span> ينحازون إليه ويتميزون به عن أهل العدل.</div><div class="p sub">• <span style="color: #C62828;">لكنّ المعتمد عند الشافعية</span> (كما صحّحه الرملي في النهاية وابن حجر في التحفة والحصني في كفاية الأخيار والبجيرمي): <span style="color: #C62828;">عدم اشتراط انفرادهم ببلد أو قرية</span>؛ فمتى امتنعوا عن طاعته ومنعوا الحق أو خرجوا عليه بشوكة كانوا بغاةً ولو كانوا غير منفردين بمكان مستقل (ولذا لم يتعرّض «تيسير التقريب» لاشتراط الانفراد ببلد!).</div><div class="p">3. <span style="color: #C62828;">صورتا الخروج عن قبضة الإمام:</span></div><div class="p sub">• <span style="color: #C62828;">الأولى: ترك الانقياد له</span>؛ سواء بإعلان الخروج عليه ومحاربته ومحاولة خلعه، أو بعصيان أوامره المباحة التي فيها مصلحة عامة للمسلمين، وسواء سبق لهم انقياد ثم نكثوه أم امتنعوا من أصل الانقياد (كما حُرِّر سابقًا).</div><div class="p sub">• <span style="color: #C62828;">الثانية: منع حقٍّ توجّه عليهم</span>؛ وسواء أكان الحق:</div><div class="p sub" style="margin-inline-start: 2.4em;">• <span style="color: #C62828;">ماليًّا:</span> سواء أكان حقًّا لله تعالى كـ<span style="color: #C62828;">الزكاة</span> (ودليله قتال أبي بكر الصديق رضي الله عنه لمانعي الزكاة مع إسلامهم) أو الخراج والجزية، أم كان حقًّا للآدميين من ديون وحقوق مالية (فهي من باب أولى).</div><div class="p sub" style="margin-inline-start: 2.4em;">• <span style="color: #C62828;">أو غير ماليّ:</span> كإقامة <span style="color: #C62828;">الحدود</span> (حد السرقة، والزنا، والقذف، وشرب الخمر) واستيفاء <span style="color: #C62828;">القصاص</span> في النفوس والأطراف.</div><h2><span style="color: #123F35;">الشرط الثالث: أن يكون لهم تأويل سائغ</span></h2><div class="p">1. <span style="color: #C62828;">معنى «التأويل السائغ»:</span></div><div class="p sub">• السائغ معناه الجائز في الاعتقاد أو <span style="color: #C62828;">«المحتمل»</span> (سواء ضُبط بلفظ اسم الفاعل «مُحتَمِلٌ» أي محتملٌ للصحة والفساد، أو اسم المفعول «مُحتَمَلٌ» أي يُحتمل صدقه وكذبه).</div><div class="p sub">• والمراد به: أن يستندوا في خروجهم أو امتناعهم عن الحق إلى <span style="color: #C62828;">شبهةٍ محتملةٍ</span> (من كتاب الله أو سنة رسوله ﷺ أو نظرٍ اجتهاديٍّ سائغ) يعتقدون بها جواز ما أقدموا عليه، ويكون هذا التأويل في نفس الأمر <span style="color: #C62828;">فاسدًا ظنًّا عندنا لا مقطوعًا بفساده</span>؛ بحيث يسوغ فيه نوع اجتهاد أو شبهة.</div><div class="p">2. <span style="color: #C62828;">تحقيق المثال التاريخي المذكور في الكتاب: مطالبة أهل صِفِّين بدم عثمان رضي الله عنه:</span></div><div class="p sub">• ذكر «تيسير التقريب» (تبعًا لـ«فتح القريب»): «كمطالبة أهل صفين بدم عثمان؛ حيث اعتقدوا أن عليًّا رضي الله عنه يعرف من قَتَل عثمان».</div><div class="p sub">• <span style="color: #C62828;">بيان حقيقة هذا التأويل وحفظ مقام الصحابة في كتب الشافعية (القرطبي، الإقناع، المغني، التحفة، النهاية، البجيرمي):</span></div><div class="p sub" style="margin-inline-start: 2.4em;">• استند الخارجون من أهل الجمل وصفين في تأويلهم إلى المطالبة بدم الخليفة المظلوم عثمان بن عفان رضي الله عنه، وظنّهم أن عليًّا رضي الله عنه يعرف قَتَلتَه ويقدر على أخذ القصاص منهم فورًا وأنه يمتنع أو يفرّط فيهم؛ بل أضاف بعض الشراح «لمواطأته إياهم على ما قيل».</div><div class="p sub" style="margin-inline-start: 2.4em;">• وقد نصّ أئمة الشافعية (كالخطيب والرملي وابن حجر والبجيرمي) أن <span style="color: #C62828;">عليا رضي الله عنه بريءٌ من المواطأة براءةً قطعيةً</span> («حاشاه الله منه»، وقد قال عليٌّ رضي الله عنه: «والله الذي لا إله إلا هو ما قتلتُ ولا مالأتُ ولقد نهيتُ فعصوني»)، وأن تأويل المواطأة لو قيل لكان باطلًا قطعًا لا يصدر ممن يُعتد به، وإنما كان اجتهاد أهل الجمل وصفين في <span style="color: #C62828;">وجوب تعجيل القصاص</span> من القتلة قبل الدخول في البيعة، بينما رأى عليٌّ رضي الله عنه – وهو المصيب في الاجتهاد – أن تأخير القصاص حتى تستقر البيعة وتجتمع الكلمة أوجب؛ لأن تعجيله يومئذٍ يثير عصبية القبائل ويشعل حربًا أهلية أوسع (وهو جائز بالإجماع للإمام دفعًا للفتنة).</div><div class="p sub" style="margin-inline-start: 2.4em;">• وتجب رعاية أدب الإسلام مع جميع الصحابة رضي الله عنهم؛ فإن جميعهم عدول، وما شجر بينهم فمبنيٌّ على الاجتهاد والتأويل، وقد نهى العلماء (كما نقله الشبراملسي عن العباب) عن الطعن في أحد منهم.</div><div class="p sub">• <span style="color: #C62828;">مثال مشهور آخر عند الشافعية للتأويل في منع الحق:</span> تأويل بعض مانعي الزكاة في عهد أبي بكر الصديق رضي الله عنه بقوله تعالى: <span style="color: #2E7D32;">﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا وَصَلِّ عَلَيْهِمْ ۖ إِنَّ صَلَاتَكَ سَكَنٌ لَّهُمْ﴾ [التوبة: 103]</span>، فزعموا أن الزكاة لا تُدفع إلا للنبي ﷺ لأن صلاته (أي دعاءه) سكنٌ ورحمة لهم، وصلاتُ غيره ليست كذلك! (وهو تأويلٌ سائغ في زمن حدوث الإشكال قبل انعقاد الإجماع على وجوبها بعده ﷺ، أما في زماننا فمن منعها بهذا التأويل فهو قطعي البطلان بل كافر إن أنكر وجوبها).</div><div class="p">3. <span style="color: #C62828;">حكم التأويل قطعيِّ البطلان والخروجِ بلا تأويل:</span></div><div class="p sub">• &gt; «فإن كان التأويل قطعيَّ البطلان لم يعتبر، بل يكون صاحبه معاندًا، فتُجرَى عليه الأحكام قهرًا عنه.»</div><div class="p sub">• <span style="color: #C62828;">التأويل قطعي البطلان:</span> هو كل شبهة تُخالف نصًا قطعيًا أو إجماعًا معلومًا من الدين بالضرورة؛ كشبهة المرتدين من أهل اليمامة بعد وفاة النبي ﷺ إذ قالوا: إنما وجب اتباعه في حياته وقد انقطعت شريعته بموته، وكشبهة من يمنع الزكاة الآن تأولًا بآية التوبة. فهذا تأويل مقطوع بفساده، فلا يعتد به الشرع.</div><div class="p sub">• <span style="color: #C62828;">ومَن خرج بلا تأويل أصلًا</span> (كمن امتنع عن أداء الزكاة أو الحدود أو طاعة الإمام عنادًا ومكابرة): فليس باغيًا، بل هو <span style="color: #C62828;">معاند عاصٍ</span> (أو قاطع طريق إن شهر السلاح وأخاف السبيل).</div><div class="p sub">• <span style="color: #C62828;">معنى «فتُجرَى عليه الأحكام قهرًا عنه»:</span> أي لا يُعطى شيئًا من مراعاة البغاة وتخفيفاتهم، بل تُلزمهم الدولةُ بأداء الحقوق المالية (كالزكاة) وتُقيم عليهم الحدود والقصاص وتأخذهم بضمان كل ما أتلفوه، ويُنفَّذ فيهم حكم الشرع قسرًا وجبرًا.</div><div class="p"><span style="color: #123F35;">4. التفصيل الجامع في المذهب الشافعي عند اجتماع الشوكة والتأويل أو فقد أحدهما</span></div><div class="p">لخص الخطيب الشربيني والرملي والبجيرمي (تبعًا للنووي في المنهاج والروضة) أحوال الخارجين عند فقد بعض الشروط إلى أربع صور دقيقة:</div><div class="p"><span style="color: #C62828;">1. مسلمون ذوو شوكة + تأويل سائغ</span></div><div class="p sub"><span style="color: #123F35;">الوصف الشرعي</span>: <span style="color: #C62828;">بُغاة حقيقيون</span></div><div class="p sub"><span style="color: #123F35;">هل يُعتَدُّ بقضائهم وحدودهم وجبايتهم؟</span>: <span style="color: #C62828;">نعم</span>، يصح قضاؤهم وتنفيذ أحكامهم والحدود والزكاة والخراج في البلاد التي استولوا عليها.</div><div class="p sub"><span style="color: #123F35;">حكم ضمان ما أتلفوه (نفسًا ومالًا) حال القتال لضرورته</span>: <span style="color: #C62828;">لا ضمان</span> (هدرٌ من الطرفين) في ضرورة القتال؛ اقتداءً بالسلف وترغيبًا في الطاعة (وفي قول مرجوح يضمن الباغي).</div><div class="p"><span style="color: #C62828;">2. متأولون تأويلًا سائغًا بلا شوكة</span></div><div class="p sub"><span style="color: #123F35;">الوصف الشرعي</span>: <span style="color: #C62828;">غير بغاة</span> (كقطاع الطريق/الجناة)</div><div class="p sub"><span style="color: #123F35;">هل يُعتَدُّ بقضائهم وحدودهم وجبايتهم؟</span>: <span style="color: #C62828;">لا</span> يُعتد بحكمهم ولا باستيفائهم للحقوق.</div><div class="p sub"><span style="color: #123F35;">حكم ضمان ما أتلفوه (نفسًا ومالًا) حال القتال لضرورته</span>: <span style="color: #C62828;">يضمنون</span> النفس والمال مطلقًا حتى حال القتال (وقصاص القاتل كابن ملجم)؛ لئلا يدّعي كل مفسدٍ تأويلًا فتبطل السياسات.</div><div class="p"><span style="color: #C62828;">3. مسلمون ذوو شوكة بلا تأويل (أو بتأويل قطعي البطلان)</span></div><div class="p sub"><span style="color: #123F35;">الوصف الشرعي</span>: <span style="color: #C62828;">عصاة معاندون غير بغاة</span></div><div class="p sub"><span style="color: #123F35;">هل يُعتَدُّ بقضائهم وحدودهم وجبايتهم؟</span>: <span style="color: #C62828;">لا</span> يُعتد بحدودهم وقضائهم ولا بقَبضهم الحقوق (على المعتمد في التحفة والنهاية، خلافًا لبعض المتأخرين كشيخ الإسلام في شرح المنهج).</div><div class="p sub"><span style="color: #123F35;">حكم ضمان ما أتلفوه (نفسًا ومالًا) حال القتال لضرورته</span>: <span style="color: #C62828;">كالبُغاة في سقوط الضمان</span> حال القتال لضرورته على المعتمد في المنهاج؛ لأن علة إسقاطه قطعُ الفتنة واجتماع الكلمة، وخالف البلقيني فأوجب الضمان.</div><div class="p"><span style="color: #C62828;">4. مرتدون ذوو شوكة (ثم تابوا وأسلموا)</span></div><div class="p sub"><span style="color: #123F35;">الوصف الشرعي</span>: <span style="color: #C62828;">مرتدون محاربون</span></div><div class="p sub"><span style="color: #123F35;">هل يُعتَدُّ بقضائهم وحدودهم وجبايتهم؟</span>: <span style="color: #C62828;">لا</span> ينفذ قضاؤهم قطعًا.</div><div class="p sub"><span style="color: #123F35;">حكم ضمان ما أتلفوه (نفسًا ومالًا) حال القتال لضرورته</span>: قولان في الروضة: صحح الإسنوي والماوردي وشيخ الإسلام <span style="color: #C62828;">الضمان</span> لجنايتهم على الإسلام، وأفتى الشهاب والرملي <span style="color: #C62828;">بعدم الضمان</span> تأليفًا لهم على العود إلى الإسلام.</div><div class="p">(تنبيه: أما خارج القتال، أو في القتال لغير ضرورته، فيضمن كلٌّ من الباغي والعادل ما أتلفه من نفس ومال مطلقًا على الأصل، إلا إن قصد أهل العدل بإتلاف المال إضعاف البغاة وهزيمتهم لا التشفي فلا ضمان كما قال الماوردي).</div><h2><span style="color: #123F35;">خامسًا: إجابة المناقشة والتدريبات</span></h2><h2><span style="color: #123F35;">إجابة السؤال الأول (س1):</span></h2><div class="p"><span style="color: #C62828;">نص السؤال:</span> من البُغاة، وما الذي يجب على الإمام نحوهم، ومتى يقاتلهم، وما شروط قتالهم؟</div><div class="p">• <span style="color: #C62828;">1. من البُغاة؟</span></div><div class="p sub">هم فرقة مسلمون مخالفون للإمام العادل (أي إمام أهل العدل الحق، ولو كان جائرًا على المعتمد في المذهب)؛ بأن خرجوا عن طاعته وعدم الانقياد له (سواء سبق منهم انقياد أم لا)، أو بمنع حقٍّ توجّه عليهم (كالزكاة، أو دين، أو حدٍّ، أو قصاص). ومفردهم «باغٍ» من البغي وهو الظلم ومجاوزة الحد.</div><div class="p">• <span style="color: #C62828;">2. ما الذي يجب على الإمام نحوهم؟</span></div><div class="p sub">يجب على الإمام – قبل الشروع في قتالهم – أن يبعث إليهم رسولًا عدلًا أمينًا فَطِنًا ماهرًا في المناظرة ناصحًا يسألهم عمَّا يكرهونه وينقمونه؛ فإن ذكروا مَظْلِمةً هي السبب في امتناعهم عن طاعته أزالها (أو شُبهةً كشفها وناظرهم فيها)، فإن رجعوا إلى طاعته كُفَّ عنهم، وإن أصرّوا نصحهم ووعظهم ودعاهم إلى المناظرة، فإن أصرّوا أعلمهم وجوبًا بالقتال (وإن استمهلوه اجتهد في إمهالهم بحسب المصلحة).</div><div class="p">• <span style="color: #C62828;">3. متى يقاتلهم؟</span></div><div class="p sub">يقاتلهم الإمام وجوبًا إذا لم يرجعوا إلى طاعته بعد أن يُرسِل إليهم الرسولَ ويزيل المظلمة أو الشبهة ويعظهم ويُنذرهم بالقتال (بشرط وجود القوة في عسكره والقدرة على قتالهم، وبشرط تحقق الشروط الثلاثة لقتالهم).</div><div class="p">• <span style="color: #C62828;">4. ما شروط قتالهم؟</span></div><div class="p sub">تُشترط لقتالهم ثلاثة شروط:</div><div class="p sub">1. <span style="color: #C62828;">أن يكونوا في منعة:</span> بأن تكون لهم شوكة بقوةٍ وعدد (أو بحصن يستولون به على ناحية) وبمطاع فيهم يجمع كلمتهم، بحيث يحتاج الإمام في ردّهم للطاعة إلى كلفةٍ من بذل مال وتحصيل رجال (وإن كانوا أفرادًا يسهل ضبطهم فليسوا بغاة).</div><div class="p sub">2. <span style="color: #C62828;">أن يخرجوا عن قبضة الإمام:</span> إما بترك الانقياد له، أو بمنع حقٍّ توجّه عليهم ماليًّا كان كالزكاة أو غير ماليٍّ كحدٍّ وقصاص.</div><div class="p sub">3. <span style="color: #C62828;">أن يكون لهم تأويلٌ سائغ (محتمل):</span> أي شبهةٌ معتبرة غير مقطوعٍ ببطلانها، كمطالبة أهل صفين بدم عثمان رضي الله عنه؛ فإن كان التأويل قطعي البطلان أو خرجوا بلا تأويل لم يُعتبر، وكان صاحبه معاندًا تُجرَى عليه الأحكام قهرًا عنه.</div><h2><span style="color: #123F35;">إجابة السؤال الثاني (س2): املأ الفراغات الآتية:</span></h2><div class="p">1. البغاة: هم فرقة مسلمون <span style="color: #C62828;">مخالفون</span> للإمام <span style="color: #C62828;">العادل</span>. (فائدة: والمعتمد في أوسع كتب المذهب الشافعي: «للإمام ولو جائرًا»).</div><div class="p">2. يجب على الإمام نحوهم أن يبعث إليهم <span style="color: #C62828;">رسولًا</span> عدلًا <span style="color: #C62828;">فَطِنًا</span> ماهرًا في المناظرة <span style="color: #C62828;">ناصحًا</span> يسألهم عمَّا يكرهون.</div><div class="p">3. شروط قتال البغاة <span style="color: #C62828;">ثلاثة</span> شروط منها أن يكونوا في <span style="color: #C62828;">منعة</span> بأن تكون لهم <span style="color: #C62828;">شوكة</span> بقوة وعدد وبـ<span style="color: #C62828;">مطاع</span> فيهم. (لاحظ أن حرف الباء «وبـ» مكتوب في السؤال قبل الفراغ، فتُكتب الكلمة في الفراغ: «مطاع»).</div><h2><span style="color: #123F35;">سادسًا: تتمة تكميلية موجزة لأحكام البغاة في المذهب الشافعي (فائدة لإتمام الباب)</span></h2><div class="p">بما أن عنوان الدرس هو <span style="color: #C62828;">«فصل في أحكام البُغاة»</span> وقد اقتصر كتاب «تيسير التقريب» على التعريف والدليل والبعث والشروط، فإتمامًا للفائدة من «متن أبي شجاع» و«فتح القريب» و«الإقناع» و«مغني المحتاج» نلخص بقية الأحكام الفقهية المتعلقة بالبغاة عند الشافعية:</div><div class="p">1. <span style="color: #C62828;">آداب القتال والضوابط الحربية (بخلاف قتال الكفار):</span></div><div class="p sub">• <span style="color: #C62828;">لا يُتبع مُدْبِرُهم</span> (الهارب المنهزم، ما لم يكن متحرفًا لقتال أو متحيزًا إلى فئة قريبة يُتوقع مجيئها قبل انقضاء القتال)، ولا يُقاتَل من ألقى سلاحه أو أغلق بابه.</div><div class="p sub">• <span style="color: #C62828;">لا يُذَفَّف على جريحهم</span> (أي لا يُجهز عليه ويُتمّم قتله).</div><div class="p sub">• <span style="color: #C62828;">لا يُقتل أسيرهم</span> (فإن قتله أحد من أهل العدل فالأصح أنه لا قصاص عليه لشبهة قول أبي حنيفة في قتل المدبر، وتجب الدية والكفارة)، بل <span style="color: #C62828;">يُحبس الأسير</span> (ولو صبيًا أو امرأة أو عبدًا إن قاتلوا) حتى تنقضي الحرب ويتفرق جمعهم ولا يُتوقع عودهم، إلا أن يطيع الحرُّ البالغ العاقل مختارًا ويبايع الإمام فيُطلق قبل ذلك.</div><div class="p sub">• <span style="color: #C62828;">لا يُغنم مالهم</span> ولا يُسبون، بل يُردّ إليهم سلاحهم وخيلهم وأموالهم إذا انقضت الحرب وأُمنت غائلتهم، و<span style="color: #C62828;">يحرم استعمال</span> شيء منها إلا لضرورة (كخوف الهزيمة وعدم وجود غير خيولهم أو سلاحهم).</div><div class="p sub">• <span style="color: #C62828;">لا يُقاتَلون بما يَعُمّ</span> (كنار ومنجنيق وإرسال سيل) إلا لضرورة (بأن قاتلونا به أو أحاطوا بنا ولم يمكن دفعهم بغيره).</div><div class="p sub">• <span style="color: #C62828;">لا يُستعان عليهم بكافر</span>، ولا بمن يرى قتلهم مدبرين لعداوة أو اعتقاد (كالحنفي إذا انفرد برأيه دون إشراف الإمام ومنعه).</div><div class="p sub">• <span style="color: #C62828;">لا يُحاصرون بمنع الطعام والشراب</span> إلا إذا رأى الإمام ذلك في أهل قلعة يتحصّنون بها، ولا تُعقر خيولهم إلا إذا قاتلوا عليها، ولا تُقطع أشجارهم وزروعهم.</div><div class="p">2. <span style="color: #C62828;">الأحكام المدنية والقضائية:</span></div><div class="p sub">• <span style="color: #C62828;">تُقبل شهادة البغاة</span> (لعدم فسقهم لتأويلهم) و<span style="color: #C62828;">ينفذ قضاء قاضيهم</span> المستوفي لشروط القضاء فيما ينفذ فيه قضاؤنا (ما لم يخالف نصًا أو إجماعًا أو قياسًا جليًّا)، ويُنَفَّذ كتابُ قاضيهم ويُحكم ببينته (مع ندب عدم التنفيذ استخفافًا بهم ما لم يتضرر صاحب الحق)، وذلك بشرطين: ألا يستحل الشاهد والقاضي دماءنا وأموالنا عدوانًا بغير تأويل، وألا يكونوا من الطوائف التي تشهد لموافقيها بمجرد تصديقهم كالخطابية (إلا إذا بيّنوا سبب الشهادة).</div><div class="p sub">• <span style="color: #C62828;">يُعتد بما استوفاه ولاة البغاة</span> في البلدة التي استولوا عليها من إقامة حدّ أو تعزير، أو أخذ زكاة وخرج وجزية، وتفرقة سهم المرتزقة على جندهم (تأسيًا بعليّ رضي الله عنه، ودفعًا للضرر عن الرعية بإعادة مطالبتهم).</div><div class="p">والله تعالى أعلم.</div></div>
+<div id="doc" spellcheck="false"><h2><span style="color: #123F35;">شرح فصل في أحكام قاطع الطريق</span></h2><div class="p">يتناول هذا الفصل بيان حقيقة جريمة قطع الطريق (وتُسمّى أيضًا: الحِرابة أو السرقة الكبرى) في الفقه الشافعي، وحكمة تشريع حدّها، وشروط من يُطبَّق عليه الحد، وأقسام القُطّاع وعقوبة كل قسم، وأثر التوبة قبل القدرة على الجاني.</div><h2><span style="color: #123F35;">أولًا: تعريف قطع الطريق ووجه التسمية</span></h2><div class="p">• <span style="color: #C62828;">التعريف:</span> قطع الطريق هو البروز والخروج لأخذ مالٍ أو لقتلٍ أو لإرعابٍ، مجاهرةً ومكابرةً، اعتمادًا على القوة مع البُعد عن الغوث.</div><div class="p">• <span style="color: #C62828;">شرح قيود التعريف:</span></div><div class="p sub">• <span style="color: #C62828;">«أو»</span> في قوله (لأخذ مال أو قتل أو إرعاب): للتنويع مع عدم منع الجمع، فتدخل صورة الجمع بين القتل وأخذ المال.</div><div class="p sub">• <span style="color: #C62828;">المجاهرة والمكابرة:</span> أي الإقدام على الجريمة علنًا من غير استخفاء؛ وبذلك يخرج <span style="color: #C62828;">السارق</span> الذي يأخذ المال خُفية من حرز مثله.</div><div class="p sub">• <span style="color: #C62828;">الاعتماد على القوة:</span> يخرج به <span style="color: #C62828;">المُختلِس</span> (الذي يخطف الشيء بسرعة على غفلة ويعتمد على الهرب) و<span style="color: #C62828;">المُنتهِب</span> (الذي يأخذ المال عيانًا دون قوة قاهرة ومع إمكان لحاق الغوث).</div><div class="p sub">• <span style="color: #C62828;">«مع البعد عن الغوث»:</span> لا ينحصر فقدان الغوث في البُعد المكاني عن العمران والصحراء، بل يتحقق إما <span style="color: #C62828;">لبُعدٍ حسيّ</span> عن العمارة والسلطان، وإما <span style="color: #C62828;">لضعفٍ</span> في أهل المكان أو السلطان عن الدفع؛ بل لو دخل جمعٌ دارًا ليلًا أو نهارًا وشهروا السلاح ومنعوا أهلها من الاستغاثة فهم قُطّاع طريق وإن كان السلطان حاضرًا وقويًّا، لأن البُعد عن الغوث حينئذٍ بُعدٌ حكميّ، ومن هذا القبيل الاعتداء على ركاب القطار أو الأتوبيس وسلب ما معهم مع منعهم من الاستغاثة أو تعذّر لحاق الغوث بهم.</div><div class="p">• <span style="color: #C62828;">وجه التسمية:</span> سُمّي من يفعل ذلك قاطع طريق لأنه يقطع على الناس طريقهم؛ أي يمنعهم من المرور والسلوك فيه خوفًا منه، فالقطع هنا بمعنى المنع.</div><h2><span style="color: #123F35;">ثانيا: حكمة مشروعية حد قاطع الطريق</span></h2><div class="p">غلّظ الشرع عقوبة قاطع الطريق وجعلها من الحدود المشددة؛ لتأمين الناس على أرواحهم وأموالهم وأعراضهم في أسفارهم وحركتهم، وردعًا للمفسدين الذين يجاهرون بالعدوان ويروّعون الآمنين؛ ولأن خطر القاطع عامٌّ ويتعسّر دفعه بغير قوة السلطان، بخلاف السارق والمختلس. وقد وصف القرآن الكريم هذه الجريمة بمحاربة الله ورسوله والسعي في الأرض فسادًا لعِظَم أثرها في تقويض الأمن العام.</div><h2><span style="color: #123F35;">ثالثًا: شروط قاطع الطريق</span></h2><div class="p">يُشترط فيمن يُعتبَر قاطع طريق ويُقام عليه الحد ما يأتي:</div><div class="p">١. <span style="color: #C62828;">التكليف (البلوغ والعقل):</span> فلا يُقام حدّ الحرابة على الصبي ولا المجنون لعدم تكليفهما، غير أنهما يضمنان ما أتلفاه من نفسٍ (بالدية) أو مالٍ كسائر حالات الإتلاف. أما السكران المتعدي بسُكره فمُلحَق بالمكلف ويُحدّ.</div><div class="p">٢. <span style="color: #C62828;">الشوكة القوية:</span> أي أن تكون له قوة ومنعة يغلب بها غيره أو يقاوم من يبرز له بحيث يبعد معه الغوث.</div><div class="p sub">• الشوكة <span style="color: #C62828;">أمر نسبي</span>؛ فمن يغلبون جماعةً قليلةً فهم قطّاع طريق في حقهم، وإذا تعرّضوا لقافلة عظيمة لا طاقة لهم بمقاومتها لم يكونوا قطّاعًا لها بل مختلسين.</div><div class="p sub">• <span style="color: #C62828;">لا يُشترط في قاطع الطريق العدد ولا الذكورة ولا حمل السلاح</span>؛ فلو برز شخص واحد — ولو امرأةً، ولو بغير سلاح كالضرب باليد أو العصا والحجارة — وكانت له قوة يغلب بها الجماعة مجاهرةً مع فقد الغوث، فهو قاطع طريق.</div><div class="p">٣. <span style="color: #C62828;">الاختيار:</span> فلا يُعتبَر المُكرَه قاطع طريق، لأنه مسلوب الإرادة.</div><div class="p">٤. <span style="color: #C62828;">التزام الأحكام الشرعية:</span> فيشمل المسلم والمرتد والذميّ (ما لم ينتقض عهده)، ويخرج الحربيّ والمعاهَد والمؤمَّن؛ وإنما ذُكر وصف الإسلام في بعض العبارات لكون بعض أحكام الباب — كالصلاة على القاطع بعد قتله وقبل صلبه — مختصةً بالمسلم.</div><div class="p">• <span style="color: #C62828;">تنبيه حول المُعين (الرِّدْء):</span> من أعان القُطّاع وكثّر جمعهم ولم يباشر القتل ولا أخذ المال لا يُقتل ولا يُقطع، وإنما يُعزَّر بالحبس والتغريب ونحوهما بما يراه الإمام.</div><h2><span style="color: #123F35;">رابعًا: أنواع القُطّاع وحَدُّ كلٍّ منهم، والدليل القرآني</span></h2><div class="p">الأصل في أحكامهم قوله تعالى:</div><div class="p"><span style="color: #2E7D32;">﴿إِنَّمَا جَزَاءُ الَّذِينَ يُحَارِبُونَ اللَّهَ وَرَسُولَهُ وَيَسْعَوْنَ فِي الْأَرْضِ فَسَادًا أَن يُقَتَّلُوا أَوْ يُصَلَّبُوا أَوْ تُقَطَّعَ أَيْدِيهِمْ وَأَرْجُلُهُم مِّنْ خِلَافٍ أَوْ يُنفَوْا مِنَ الْأَرْضِ﴾ [المائدة: 33]</span>.</div><div class="p">• <span style="color: #C62828;">دلالة حرف «أو» في الآية:</span> جاءت كلمة <span style="color: #C62828;">«أو»</span> هنا <span style="color: #C62828;">للتنويع والترتيب بحسب عِظَم الجناية لا للتخيير</span> — كما فسّرها ابن عباس رضي الله عنهما — نظير قوله تعالى: <span style="color: #2E7D32;">﴿وَقَالُوا كُونُوا هُودًا أَوْ نَصَارَى﴾ [البقرة: 135]</span>؛ أي كل عقوبة مرتبة على نوع الجناية الصادرة من القاطع.</div><div class="p">وبناءً على ذلك ينقسم قطّاع الطريق إلى <span style="color: #E65100;">أربعة أقسام</span>:</div><h2><span style="color: #123F35;">القسم ١</span></h2><div class="p"><span style="color: #123F35;">الفعل الصادر من القاطع:</span> <span style="color: #C62828;">القتل فقط</span> (عمدًا عدوانًا، ولم يأخذوا المال أو أخذوا دون النصاب)</div><div class="p"><span style="color: #123F35;">العقوبة الشرعية (الحد):</span> <span style="color: #C62828;">القَتل حتمًا</span></div><div class="p"><span style="color: #123F35;">أهم الضوابط والقيود الفقهية:</span> </div><div class="p sub">• يُشترط كون القتل <span style="color: #C62828;">عمدًا عدوانًا</span> لمعصومٍ مكافئ، فإن قتلوا خطأً أو شبه عمد أو غير مكافئ لم يُقتلوا (بل تجب الدية).</div><div class="p sub">• معنى <span style="color: #C62828;">«حتمًا»</span>: لا يسقط القتل بعفو ولي الدم ولا بعفو السلطان عمّن لا وارث له، بل يستوفيه الإمام؛ ولو عفا الولي على مال وجب المال وقُتِل القاتل حدًّا.</div><div class="p sub">• يتحتم القتل إذا قتلوا بقصد أخذ المال وإن لم يأخذوه.</div><h2><span style="color: #123F35;">القسم ٢</span></h2><div class="p"><span style="color: #123F35;">الفعل الصادر من القاطع:</span> <span style="color: #C62828;">القتل وأخذ المال</span> (<span style="color: #E65100;">نصاب السرقة</span> فأكثر)</div><div class="p"><span style="color: #123F35;">العقوبة الشرعية (الحد):</span> <span style="color: #C62828;">القَتل حتمًا ثم الصَّلب</span> (بعد الغسل والتكفين والصلاة إن كانوا مسلمين)</div><div class="p"><span style="color: #123F35;">أهم الضوابط والقيود الفقهية:</span> </div><div class="p sub">• يُعتبر في المال بلوغُه <span style="color: #E65100;">نصاب السرقة</span> (<span style="color: #E65100;">ربع دينار من الذهب الخالص المضروب فأكثر</span>) من حرز مثله، بلا شبهة، وبطلب المالك؛ فإن أخذ دون النصاب قُتل حتمًا بلا صلب.</div><div class="p sub">• يُشترط <span style="color: #C62828;">تقديم القتل على الصلب</span>، ويحرم صلبه حيًّا للنهي عن التعذيب ولحديث: <span style="color: #1565C0;">«إذا قتلتم فأحسنوا القتلة»</span>.</div><div class="p sub">• يُصلَب معترضًا على خشبة ونحوها <span style="color: #E65100;">ثلاثة أيام بلياليها</span> إشهارًا وتنكيلًا وزجرًا لغيره، فإن خيف تغيّر الجثة (كانفجارها) قبل الثلاثة أُنزل وجوبًا.</div><h2><span style="color: #123F35;">القسم ٣</span></h2><div class="p"><span style="color: #123F35;">الفعل الصادر من القاطع:</span> <span style="color: #C62828;">أخذ المال فقط</span> (ولم يقتلوا)</div><div class="p"><span style="color: #123F35;">العقوبة الشرعية (الحد):</span> <span style="color: #C62828;">قطع اليد والرجل من خلاف</span></div><div class="p"><span style="color: #123F35;">أهم الضوابط والقيود الفقهية:</span> </div><div class="p sub">• الشروط: بلوغ المال <span style="color: #E65100;">نصاب السرقة</span> (<span style="color: #E65100;">ربع دينار فأكثر</span>)، وأخذه من <span style="color: #C62828;">حرز مثله</span> (ككونه مع مالكه أو بمرآه مع عجزه عن الدفع)، <span style="color: #C62828;">بلا ملك ولا شبهة</span>، و<span style="color: #C62828;">بطلب المالك</span>.</div><div class="p sub">• تُقطع أولًا <span style="color: #C62828;">اليد اليمنى</span> (من مفصل الكوع) و<span style="color: #C62828;">الرجل اليسرى</span> (من مفصل القدم) ثم يُحسَم موضع القطع بالزيت المغلي ونحوه قطعًا للنزف؛ فإن عادوا قُطعت <span style="color: #C62828;">اليد اليسرى والرجل اليمنى</span>.</div><div class="p sub">• الحكمة من المخالفة: <span style="color: #C62828;">لئلا تفوت المنفعة كلها من جانب واحد</span> (فلا يتعطل البطش والمشي معًا).</div><div class="p sub">• <span style="color: #C62828;">فقد أحد العضوين:</span> إن كانت اليد اليمنى أو الرجل اليسرى مفقودة (أو شلّاء يُخشى من قطعها نزفٌ لا ينحسم) اكتُفي بالموجودة في الأصح.</div><div class="p sub">• يجب مع إقامة الحد ردُّ المال إن بقي أو ضمان بدله.</div><h2><span style="color: #123F35;">القسم ٤</span></h2><div class="p"><span style="color: #123F35;">الفعل الصادر من القاطع:</span> <span style="color: #C62828;">إخافة السبيل فقط</span> (دون قتل ودون أخذ مال)</div><div class="p"><span style="color: #123F35;">العقوبة الشرعية (الحد):</span> <span style="color: #C62828;">الحبس في غير موضعهم والتعزير</span></div><div class="p"><span style="color: #123F35;">أهم الضوابط والقيود الفقهية:</span> </div><div class="p sub">• هو معنى <span style="color: #2E7D32;">﴿أَوْ يُنفَوْا مِنَ الْأَرْضِ﴾</span>؛ والمراد به تعزيرهم بما يراه الإمام زاجرًا من حبس أو ضرب أو تغريب.</div><div class="p sub">• الأولَى حبسُهم <span style="color: #C62828;">في غير بلدهم</span>؛ لأنه أحوط وأبلغ في الزجر والإيحاش، ولا يتقدر الحبس بمدة معينة بل يستمر حتى تظهر توبتهم.</div><div class="p sub">• عطف التعزير على الحبس من <span style="color: #C62828;">عطف العام على الخاص</span> لأن الحبس نفسه من جنس التعزير، وللإمام أن يختار نوع التعزير أو يتركه إن رأى المصلحة في ذلك.</div><div class="p">• <span style="color: #C62828;">توضيح أنواع القتل في القسم الأول:</span></div><div class="p sub">• <span style="color: #C62828;">العمد المحض:</span> أن يقصد الشخص المعيّن بضربه بما يقتل غالبًا ويقصد قتله بذلك عدوانًا.</div><div class="p sub">• <span style="color: #C62828;">الخطأ المحض:</span> ألا يقصد عين المجني عليه (كأن يرمي صيدًا أو شخصًا فيصيب غيره، أو يزلق فيسقط على إنسان فيموت).</div><div class="p sub">• <span style="color: #C62828;">شبه العمد:</span> أن يقصد ضرب الشخص بما لا يقتل غالبًا (كسوط أو عصا خفيفة) فيموت بسببه.</div><div class="p sub">ولا يتحتم القتل في الحرابة إلا في <span style="color: #C62828;">العمد المحض</span> دون الخطأ وشبه العمد.</div><h2><span style="color: #123F35;">خامسًا: حكم توبة قاطع الطريق</span></h2><div class="p">الأصل في هذا الحكم قوله تعالى: <span style="color: #2E7D32;">﴿إِلَّا الَّذِينَ تَابُوا مِن قَبْلِ أَن تَقْدِرُوا عَلَيْهِمْ﴾ [المائدة: 34]</span>.</div><div class="p">١. <span style="color: #C62828;">معنى «قبل القدرة عليه»:</span></div><div class="p sub">أي قبل أن يظفر به الإمام أو نائبه ويقع في قبضته، وذلك بأن يُقلِع القاطع عن جريمته أو يسلّم نفسه للسلطات المختصة قبل العثور عليه. أما إذا تاب <span style="color: #C62828;">بعد القدرة عليه</span> (بعد القبض عليه) لم تسقط عنه الحدود؛ لمفهوم الآية، ولأن التوبة بعد القبض يُتَّهم فيها الجاني بأنه إنما أظهرها لدفع العقوبة عن نفسه.</div><div class="p">٢. <span style="color: #C62828;">ما يسقط بالتوبة قبل القدرة:</span></div><div class="p sub">تسقط <span style="color: #C62828;">العقوبات المختصة بقطع الطريق</span> التي هي حق لله تعالى، وهي:</div><div class="p sub">• تحتم القتل.</div><div class="p sub">• الصلب.</div><div class="p sub">• قطع الرجل، وكذلك قطع اليد في الأصح (لأن مجموع قطع اليد والرجل عقوبة واحدة مختصة بالمحاربة، فإذا سقط بعضها سقط كلها).</div><div class="p sub">• وكذلك تعزير الإخافة بالحبس أو النفي.</div><div class="p">٣. <span style="color: #C62828;">ما لا يسقط بالتوبة («وأُخِذ بالحقوق»):</span></div><div class="p sub">• <span style="color: #C62828;">حقوق الآدميين:</span> لا يسقط منها شيء بالتوبة؛ فيبقى <span style="color: #C62828;">القصاص</span> (بعد سقوط تحتمه، فيُخيَّر ولي الدم بين استيفاء القصاص أو العفو على الدية أو مجانًا)، ويبقى <span style="color: #C62828;">ردّ المال المأخوذ أو ضمانه</span>، و<span style="color: #C62828;">حدّ القذف</span>.</div><div class="p sub">• <span style="color: #C62828;">سائر حدود الله تعالى (كالزنا والسرقة غير الحرابة وشرب الخمر):</span> سواء صدرت من قاطع طريق أم من غيره؛ <span style="color: #C62828;">لا تسقط في الحكم الظاهر بالتوبة</span> قبل القدرة على الأصح؛ لأن الأدلة الواردة في تلك الحدود جاءت عامة ولم تفصل بين ما قبل التوبة وما بعدها، بخلاف حدّ قاطع الطريق الذي ورد النص باستثناء التائب منه قبل القدرة، ولأن النبي ﷺ أقام الحدّ على ماعز وقد جاء تائبًا مقرًّا.</div><div class="p sub">• <span style="color: #C62828;">استثناءان من عدم سقوط الحدود الأخرى:</span> يسقط القتل بالتوبة عن <span style="color: #C62828;">المرتد</span> إذا عاد إلى الإسلام (لأن قتله للكفر لا حدًّا)، وعن <span style="color: #C62828;">تارك الصلاة كسلًا</span> إذا تاب وصلى (لأن سبب قتله الإصرار على الترك ويزول بالتوبة).</div><div class="p sub">• <span style="color: #C62828;">التوبة فيما بين العبد وربه:</span> عدم سقوط الحدود الأخرى بالتوبة إنما هو في الحكم القضائي الظاهر، أما فيما بين العبد وربه تعالى فإن التوبة الصادقة تمحو أثر المعصية وعقوبتها الأخروية قطعًا؛ وشروطها في حقوق الله: الندم والإقلاع والعزم على عدم العود، ويُزاد في حقوق الآدميين شرط رابع وهو الخروج من المظالم برد الحقوق إلى أهلها.</div></div>
 <div id="toc" hidden></div>
 <button id="stopFab" hidden>⏸ إيقاف</button>
 <template id="orig"></template>
@@ -93,14 +283,14 @@ body.playing #top,body.playing #toc,body.playing #menu{display:none}
     <button id="sPause">+ وقفة</button><button id="sFocus">+ ركّز هنا</button><button id="sOrig">↺ أصل الفقرة</button>
   </div>
 </div>
-<script id="cfg" type="application/json">{"id": "ccaa970e23", "s": {}}</script>
+<script id="cfg" type="application/json">{"id": "ccaa970e21", "s": {}}</script>
 <script>
 const $=id=>document.getElementById(id);
 const doc=$('doc'),bar=$('bar');
 const FONTS=['Tajawal','Cairo','IBM Plex Sans Arabic','Noto Sans Arabic','Noto Naskh Arabic','Amiri','Noto Kufi Arabic','Changa','Reem Kufi'];
 const cfg=JSON.parse($('cfg').textContent);
 let KEY='script-one-page:'+cfg.id;
-let S=Object.assign({bg:'#FFFDF7',fg:'#000000',size:22,font:'Tajawal',bold:true,speed:42},cfg.s);
+let S=Object.assign({bg:'#FFFDF7',fg:'#000000',size:22,font:'Tajawal',bold:true,speed:42,lh:1.9,narrow:true,wake:true,focus:false},cfg.s);
 const BLOCKS='h2,.p,.exp',orig=$('orig');
 const tag=root=>root.querySelectorAll(BLOCKS).forEach((el,i)=>{if(!el.dataset.id)el.dataset.id=i;});
 if(!orig.innerHTML.trim()){tag(doc);orig.innerHTML=doc.innerHTML;}
@@ -137,7 +327,15 @@ function look(){
   r.setProperty('--bg',S.bg);r.setProperty('--fg',S.fg);r.setProperty('--size',S.size+'px');
   r.setProperty('--font',"'"+S.font+"',Tahoma,sans-serif");r.setProperty('--weight',S.bold?800:500);
   $('gBg').value=S.bg.toLowerCase();$('gFg').value=S.fg.toLowerCase();$('gFont').value=S.font;
-  $('speed').value=S.speed;$('bBold').classList.toggle('on',S.bold);
+  $('speed').value=S.speed;$('bBold').classList.toggle('act',S.bold);
+  r.setProperty('--lh',S.lh);r.setProperty('--sp-weight',S.bold?800:500);
+  $('gSize').value=S.size;$('sizeVal').textContent=String(S.size).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+  document.body.classList.toggle('script-dark',lum(S.bg)<.18);
+  document.body.classList.toggle('narrow',S.narrow);$('optNarrow').checked=S.narrow;
+  document.body.classList.toggle('focus-mode',S.focus);$('bFocus').classList.toggle('act',S.focus);
+  $('bWake').classList.toggle('act',S.wake);
+  document.querySelectorAll('[data-lh]').forEach(b=>b.classList.toggle('act',+b.dataset.lh===S.lh));
+  document.querySelectorAll('.sp-swatch').forEach(b=>b.classList.toggle('act',b.dataset.color===S[b.dataset.kind].toUpperCase()));
   contrast();
 }
 const opts=FONTS.map(f=>'<option value="'+f+'">'+f+'</option>').join('');
@@ -151,9 +349,41 @@ $('gBg').oninput=e=>{
   set(p);
 };
 $('gFg').oninput=e=>set({fg:e.target.value});
-$('bSm').onclick=()=>set({size:Math.max(14,S.size-2)});
-$('bBig').onclick=()=>set({size:Math.min(64,S.size+2)});
-$('bBold').onclick=()=>set({bold:!S.bold});
+const BG_SWATCHES=[
+  {c:'#FFFDF7',name:'ورقي فاتح'},
+  {c:'#FFFFFF',name:'أبيض ناصع'},
+  {c:'#F5ECD7',name:'كريمي دافئ'},
+  {c:'#E2ECE9',name:'زمردي فاتح جدًا'},
+  {c:'#0A1F2E',name:'كحلي داكن'},
+  {c:'#000000',name:'أسود خالص (AMOLED)'}
+];
+const FG_SWATCHES=[
+  {c:'#000000',name:'أسود خالص'},
+  {c:'#1E293B',name:'فحمي داكن'},
+  {c:'#123F35',name:'زمردي أزهري'},
+  {c:'#F4F1E8',name:'كريمي فاتح'},
+  {c:'#FFFFFF',name:'أبيض ناصع'},
+  {c:'#FACC15',name:'أصفر عالي التباين'}
+];
+for(const [box,list,kind] of [['bgSw',BG_SWATCHES,'bg'],['fgSw',FG_SWATCHES,'fg']]){
+  $(box).replaceChildren(...list.map(it=>{
+    const b=document.createElement('button');b.type='button';b.className='sp-swatch';b.style.background=it.c;b.title=it.name;
+    b.dataset.color=it.c;b.dataset.kind=kind;
+    b.onclick=()=>{
+      const p={[kind]:it.c};
+      if(kind==='bg'){const dark=lum(it.c)<.18;if(dark===(lum(S.fg)<.18))p.fg=dark?'#F4F1E8':'#000000';}
+      set(p);
+    };
+    return b;
+  }));
+}
+$('gSize').oninput=e=>set({size:+e.target.value});
+document.querySelectorAll('[data-lh]').forEach(b=>b.onclick=()=>set({lh:+b.dataset.lh}));
+$('preLight').onclick=()=>set({bg:'#FFFDF7',fg:'#000000',bold:true});
+$('preDark').onclick=()=>set({bg:'#0A1F2E',fg:'#F4F1E8',bold:true});
+$('preHc').onclick=()=>set({bg:'#000000',fg:'#FACC15',bold:true});
+$('optNarrow').onchange=e=>set({narrow:e.target.checked});
+$('bFocus').onclick=()=>set({focus:!S.focus});
 $('speed').oninput=e=>set({speed:+e.target.value});
 
 /* undo */
@@ -165,7 +395,7 @@ $('bUndo').onclick=()=>{let h=stack.pop();while(h!==undefined&&h===doc.innerHTML
 let editing=false;
 function setEdit(on){
   editing=on;doc.contentEditable=on?'true':'false';
-  $('bEdit').classList.toggle('on',on);$('bReset').hidden=!on;$('bEdit').textContent=on?'تم':'تعديل';$('bUndo').hidden=!on;
+  $('bEdit').classList.toggle('act',on);$('bReset').hidden=!on;$('lEdit').textContent=on?'تم':'تعديل';$('bUndo').hidden=!on;
   if(on)stop();else bar.hidden=true;
 }
 let before='';
@@ -186,17 +416,18 @@ doc.addEventListener('input',save);
 doc.addEventListener('focus',snap);
 doc.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));});
 doc.addEventListener('click',e=>{const b=e.target.closest('.xb');if(b&&b.nextElementSibling)b.nextElementSibling.classList.toggle('open');});
-$('bExp').onclick=()=>{const on=document.body.classList.toggle('show-exp');$('bExp').classList.toggle('on',on);$('bExp').textContent=on?'إخفاء':'إظهار';};
-const menu=open=>{$('menu').hidden=!open;$('bMenu').classList.toggle('on',open);$('bMenu').setAttribute('aria-expanded',String(open));};
-$('bMenu').onclick=()=>menu($('menu').hidden);
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#bMenu'))menu(false);});
+$('bExp').onclick=()=>{const on=document.body.classList.toggle('show-exp');$('bExp').classList.toggle('on',on);$('bExp').textContent=on?'إخفاء التوسع':'إظهار التوسع';};
+const PAIRS=[['styleMenu','bStyle'],['fileMenu','bFiles']];
+const menu=which=>PAIRS.forEach(([m,t])=>{const on=m===which;$(m).hidden=!on;$(t).classList.toggle('act',on);});
+PAIRS.forEach(([m,t])=>$(t).onclick=()=>{$('toc').hidden=true;menu($(m).hidden?m:'');});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sp-popover,#bStyle,#bFiles'))menu('');});
 
 /* floating toolbar */
 let range=null,busy=false;
 function place(){
   const rc=range.getBoundingClientRect();
   bar.hidden=false;
-  const w=bar.offsetWidth,h=bar.offsetHeight,top=$('top').offsetHeight;
+  const w=bar.offsetWidth,h=bar.offsetHeight,top=$('topBar').offsetHeight;
   let y=rc.bottom+34; /* below, so it does not collide with the tablet copy menu */
   if(y+h>innerHeight)y=rc.top-h-12;
   if(y<top+4)y=innerHeight-h-8;
@@ -290,7 +521,7 @@ $('bToc').onclick=()=>{
   const add=(text,go)=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>{t.hidden=true;go();};t.appendChild(b);};
   add('⬆ أول الصفحة',()=>scrollTo(0,0));
   doc.querySelectorAll('h2').forEach(h=>{if(h.textContent.trim())add(h.textContent,()=>h.scrollIntoView({block:'start'}));});
-  t.style.top=$('top').offsetHeight+4+'px';t.hidden=false;
+  t.style.top=$('topBar').offsetHeight+4+'px';t.hidden=false;
 };
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#toc,#bToc'))$('toc').hidden=true;});
 
@@ -304,9 +535,16 @@ function step(t){
   raf=requestAnimationFrame(step);
 }
 let lock=null;
-async function start(){document.body.classList.add('playing');$('stopFab').hidden=false;bar.hidden=true;$('toc').hidden=true;last=0;acc=0;raf=requestAnimationFrame(step);$('bPlay').textContent='⏸ إيقاف';$('bPlay').classList.add('on');try{lock=await navigator.wakeLock.request('screen');}catch(e){}}
-function stop(){if(!raf)return;document.body.classList.remove('playing');$('stopFab').hidden=true;cancelAnimationFrame(raf);raf=0;$('bPlay').textContent='▶ تمرير';$('bPlay').classList.remove('on');if(lock){lock.release();lock=null;}}
-$('bPlay').onclick=()=>raf?stop():start();
+async function wake(){
+  if(S.wake&&!lock){try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null);}catch(e){}}
+  else if(!S.wake&&lock){lock.release();lock=null;}
+}
+$('bWake').onclick=()=>{set({wake:!S.wake});wake();};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#bWake'))wake();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();});
+function start(){document.body.classList.add('playing');$('stopFab').hidden=false;bar.hidden=true;$('toc').hidden=true;menu('');last=0;acc=0;raf=requestAnimationFrame(step);wake();}
+function stop(){if(!raf)return;document.body.classList.remove('playing');$('stopFab').hidden=true;cancelAnimationFrame(raf);raf=0;}
+$('bPlay').onclick=start;
 doc.addEventListener('pointerdown',stop);
 $('stopFab').onclick=stop;
 
@@ -314,18 +552,16 @@ $('stopFab').onclick=stop;
 function pageHtml(id){
   const c=document.documentElement.cloneNode(true);
   c.querySelector('#doc').removeAttribute('contenteditable');
-  for(const id of ['gFont','sFont','colors'])c.querySelector('#'+id).innerHTML='';
+  for(const id of ['gFont','sFont','colors','bgSw','fgSw'])c.querySelector('#'+id).innerHTML='';
   c.querySelector('#bar').hidden=true;
   c.querySelector('#toc').replaceChildren();c.querySelector('#toc').hidden=true;
   c.querySelector('#stopFab').hidden=true;c.querySelector('#bReset').hidden=true;
   c.querySelector('body').className='';
-  c.querySelectorAll('#top .on,#menu .on').forEach(b=>b.id!=='bBold'&&b.classList.remove('on'));
-  c.querySelector('#bEdit').textContent='تعديل';c.querySelector('#bEdit').removeAttribute('disabled');
-  c.querySelector('#bPub').removeAttribute('disabled');c.querySelector('#bPub').textContent='حفظ على الرابط';
-  c.querySelector('#bUndo').hidden=true;c.querySelector('#menu').hidden=true;
-  c.querySelector('#bMenu').setAttribute('aria-expanded','false');
-  c.querySelector('#bExp').textContent='إظهار';
-  c.querySelector('#bPlay').textContent='▶ تمرير';
+  c.querySelectorAll('#topBar .act,.sp-popover .act').forEach(x=>x.classList.remove('act'));
+  c.querySelector('#lEdit').textContent='تعديل';c.querySelector('#bUndo').hidden=true;
+  c.querySelectorAll('.sp-popover').forEach(x=>x.hidden=true);
+  c.querySelector('#bEdit').removeAttribute('disabled');c.querySelector('#bPub').removeAttribute('disabled');
+  c.querySelector('#bPub span').textContent='حفظ على الرابط';c.querySelector('#bExp').textContent='إظهار التوسع';
   c.querySelector('#cfg').textContent=JSON.stringify({id,s:S});
   return '<!doctype html>\n'+c.outerHTML;
 }
@@ -367,7 +603,7 @@ async function publish(auto){
   if(!g||$('bPub').disabled)return;
   const url='https://api.github.com/repos/'+g.owner+'/'+g.repo+'/contents/'+g.path.split('/').map(encodeURIComponent).join('/');
   const headers={Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json'};
-  const btn=$('bPub'),ed=$('bEdit');btn.disabled=true;ed.disabled=true;btn.textContent=ed.textContent='جارٍ الحفظ…';
+  const btn=$('bPub'),ed=$('bEdit');btn.disabled=true;ed.disabled=true;btn.querySelector('span').textContent=$('lEdit').textContent='جارٍ الحفظ…';
   let done=false;
   try{
     const old=await fetch(url+'?ref='+encodeURIComponent(g.branch),{headers,cache:'no-store'});
@@ -386,15 +622,16 @@ async function publish(auto){
     if(e===401||e===403||e===404){try{localStorage.removeItem(GH);}catch(x){}}
     alert('تعذّر النشر'+(typeof e==='number'?' (خطأ '+e+')':'')+'. تأكد من الإنترنت ورابط الملف وصلاحية الرمز. تعديلاتك محفوظة على هذا الجهاز.');
   }finally{
-    btn.disabled=false;ed.disabled=false;btn.textContent='حفظ على الرابط';
-    ed.textContent=done?'✓ حُفظ':'تعديل';
-    if(done)setTimeout(()=>{if(!editing&&!ed.disabled)ed.textContent='تعديل';},2500);
+    btn.disabled=false;ed.disabled=false;btn.querySelector('span').textContent='حفظ على الرابط';
+    $('lEdit').textContent=done?'✓ حُفظ':'تعديل';
+    if(done)setTimeout(()=>{if(!editing&&!ed.disabled)$('lEdit').textContent='تعديل';},2500);
   }
 }
 $('bPub').onclick=()=>publish(false);
 $('bPrint').onclick=()=>print();
 $('bFs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 setEdit(false);look();
+$('scriptContext').textContent=(doc.querySelector('h2')||{}).textContent||'';
 </script>
 </body>
 </html>
